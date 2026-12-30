@@ -10,16 +10,50 @@ body { margin: 0; font-family: Arial, sans-serif; background: #101827; color: #f
 .day-card { width: 100%; height: 180px; padding: 22px 12px; border: 1px solid #40516a; border-radius: 14px; background: #1e293b; text-align: center; }
 h2 { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #40516a; color: #93c5fd; font-size: 19px; }
 p { margin: 12px 0; font-size: 16px; }
-.mahendra { font-family: Georgia, serif; font-weight: 800; }
-.mahendra .cyan { color: #67e8f9; }
+.mahendra {
+  margin: 10px 0 14px;
+  font-family: Impact, "Arial Black", Georgia, serif;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.mahendra-text {
+  position: relative;
+  display: inline-block;
+  color: #090b12;
+  -webkit-text-stroke: 1px #8b5cf6;
+  background: linear-gradient(145deg, #05060a 8%, #24243a 38%, #08090f 62%, #5a39a5 82%, #05060a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 5px 0 #25124b) drop-shadow(0 8px 8px #000);
+  text-shadow:
+    1px 1px 0 #0f172a,
+    2px 2px 0 #1e1b4b,
+    3px 3px 0 #312e81,
+    4px 4px 0 #4c1d95,
+    0 0 12px rgba(34, 211, 238, 0.75);
+}
+.mahendra-text::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -7px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #22d3ee, #c084fc, transparent);
+  box-shadow: 0 0 8px #22d3ee;
+}
 .ganesh { font-family: "Trebuchet MS", sans-serif; font-weight: 800; }
-.ganesh .pink { color: #f9a8d4; }
+.ganesh .red { color: #f70a0a; }
 </style>
 </head>
 <body>
 <section class="day-card" aria-label="Friday schedule">
   <h2>Friday</h2>
-  <p class="mahendra"><span class="cyan">Mahendra</span></p>
+  <p class="mahendra"><span class="mahendra-text">Mahendra</span></p>
   <p class="ganesh"><span class="pink">Ganesh</span></p>
 </section>
 </body>
