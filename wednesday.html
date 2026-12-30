@@ -10,14 +10,18 @@ body { margin: 0; font-family: Arial, sans-serif; background: #101827; color: #f
 .day-card { width: 100%; height: 180px; padding: 22px 12px; border: 1px solid #40516a; border-radius: 14px; background: #1e293b; text-align: center; }
 h2 { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #40516a; color: #93c5fd; font-size: 19px; }
 p { margin: 12px 0; font-size: 16px; }
+.name-highlight { display: inline-block; padding: 2px 3px 4px; border-bottom: 2px solid currentColor; font-family: Georgia, serif; font-size: 17px; font-weight: 700; }
+.raghavender { color: #f6c85f; text-shadow: 0 0 10px rgba(246, 200, 95, .35); }
+.mayur { color: #7dd3fc; text-shadow: 0 0 10px rgba(125, 211, 252, .35); }
+.heart { margin: 0 7px; color: #f472b6; font-family: Arial, sans-serif; font-size: 16px; text-shadow: 0 0 8px rgba(244, 114, 182, .65); }
 </style>
 </head>
 <body>
 <section class="day-card" aria-label="Wednesday schedule">
   <h2>Wednesday</h2>
   <!-- Replace these two placeholders with your assigned names. -->
-  <p>Raghavender</p>
-  <p>Mayur</p>
+  <p><span class="name-highlight raghavender">Raghavender</span></p>
+  <p><span class="heart" aria-hidden="true">♥</span><span class="name-highlight mayur">Mayur</span><span class="heart" aria-hidden="true">♥</span></p>
 </section>
 </body>
 </html>
