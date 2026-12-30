@@ -12,8 +12,15 @@ h1 { text-align: center; font-size: 42px; margin: 0 0 8px; }
 .subtitle { text-align: center; color: #a5b4c8; letter-spacing: 3px; margin: 0 0 36px; }
 .schedule { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
 iframe { border: 0; width: calc((100% - 40px) / 3); height: 180px; border-radius: 14px; }
-@media (max-width: 650px) { iframe { width: calc((100% - 20px) / 2); } }
-@media (max-width: 380px) { iframe { width: 100%; } }
+.day-card { width: calc((100% - 40px) / 3); height: 180px; padding: 22px 12px; border: 1px solid #40516a; border-radius: 14px; background: #1e293b; text-align: center; }
+.day-card h2 { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #40516a; color: #93c5fd; font-size: 19px; }
+.day-card p { margin: 12px 0; font-size: 16px; }
+@media (max-width: 650px) {
+iframe, .day-card { width: calc((100% - 20px) / 2); }
+}
+@media (max-width: 380px) {
+iframe, .day-card { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -25,7 +32,11 @@ iframe { border: 0; width: calc((100% - 40px) / 3); height: 180px; border-radius
 <iframe src="monday.html" title="Monday schedule"></iframe>
 <iframe src="tuesday.html" title="Tuesday schedule"></iframe>
 <iframe src="wednesday.html" title="Wednesday schedule"></iframe>
-<iframe src="thursday.html" title="Thursday schedule"></iframe>
+<section class="day-card" aria-label="Thursday schedule">
+<h2>Thursday</h2>
+<p>Vineeth</p>
+<p>Sai Teja</p>
+</section>
 <iframe src="friday.html" title="Friday schedule"></iframe>
 </div>
 </main>
