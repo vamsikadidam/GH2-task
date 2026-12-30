@@ -12,37 +12,30 @@ h2 { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #40516a; c
 p { margin: 12px 0; font-size: 16px; }
 
 
-/* Captain America Animation - Vamsi */
+
+/* Captain America - Vamsi */
 
 .captain-card {
-    position: relative;
-    overflow: hidden;
-    padding: 20px 8px;
-    margin: 10px 0;
-    border: 2px solid #4682d4;
-    border-radius: 12px;
     text-align: center;
-    background: linear-gradient(
-        135deg, #071426, #173c70, #101827
-    );
-    animation: captainGlow 2s infinite alternate;
+    padding: 12px 0;
 }
 
 /* Captain America Shield */
 
 .captain-shield {
-    width: 75px;
-    height: 75px;
-    margin: 0 auto 12px;
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto;
     border-radius: 50%;
 
     background: radial-gradient(
         circle,
-        #174c9a 0% 34%,
-        #d52b3e 35% 48%,
-        #ffffff 49% 63%,
-        #c51c31 64% 82%,
-        #8c1020 83% 100%
+        #174d98 0% 35%,
+        #cc2034 36% 49%,
+        #e8edf5 50% 65%,
+        #c51c31 66% 94%,
+        #790f1c 95% 100%
     );
 
     display: flex;
@@ -50,125 +43,81 @@ p { margin: 12px 0; font-size: 16px; }
     justify-content: center;
 
     box-shadow:
-        0 5px 15px #0008,
-        inset 0 0 10px #ffffff66;
+        inset 0 0 12px #ffffff99,
+        0 0 20px #4388f077,
+        0 8px 15px #0008;
 
-    animation: shieldFloat 3s ease-in-out infinite;
+    cursor: pointer;
+
+    transition:
+        transform 1s cubic-bezier(0.2, 0.7, 0.3, 1),
+        box-shadow 0.4s;
 }
 
 /* White Star */
 
 .captain-star {
+    position: absolute;
+    font-size: 60px;
     color: white;
-    font-size: 36px;
-    text-shadow: 0 0 10px white;
+    opacity: 0.8;
+
+    text-shadow: 0 0 10px #ffffff55;
 }
 
-/* Vamsi Name */
+/* Vamsi Name Inside Shield */
 
 .captain-name {
+    position: relative;
+    z-index: 1;
+
     font-family: Arial, sans-serif;
-    font-size: 25px;
+    font-size: 21px;
     font-weight: 900;
-    letter-spacing: 4px;
-    color: #ffffff;
+    letter-spacing: 3px;
 
-    text-shadow:
-        2px 2px 0 #c62828,
-        0 0 15px #448aff;
+    color: white;
+    background: #10294ddd;
 
-    animation: nameGlow 2s infinite alternate;
+    padding: 4px 8px;
+    border-radius: 3px;
+
+    text-shadow: 1px 2px 3px black;
 }
 
-/* Avengers Subtitle */
+/* Subtitle Below Shield */
 
 .captain-subtitle {
-    margin-top: 8px;
-    font-size: 9px;
+    margin-top: 15px;
+    font-size: 10px;
+    font-weight: bold;
     letter-spacing: 2px;
-    color: #cbd5e1;
-}
 
-/* Cinematic Light Reflection */
-
-.captain-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-
-    background: linear-gradient(
-        110deg,
-        transparent 30%,
-        rgba(255,255,255,0.2) 50%,
-        transparent 70%
-    );
-
-    animation: captainShine 4s infinite;
+    color: #d8e5ff;
+    text-shadow: 0 0 10px #448aff;
 }
 
 /* Shield Rotation on Hover */
 
-.captain-card:hover .captain-shield {
-    animation: shieldSpin 0.8s ease-in-out;
+.captain-shield:hover,
+.captain-shield:focus {
+    transform: rotate(360deg);
+
+    box-shadow:
+        0 0 35px #529aff,
+        inset 0 0 12px #ffffff99;
 }
 
-/* Animation Keyframes */
-
-@keyframes shieldFloat {
-    0%, 100% {
-        transform: translateY(0) rotate(0);
-    }
-    50% {
-        transform: translateY(-6px) rotate(-10deg);
-    }
-}
-
-@keyframes shieldSpin {
-    from {
-        transform: rotate(0) scale(1);
-    }
-    to {
-        transform: rotate(720deg) scale(1);
-    }
-}
-
-@keyframes captainGlow {
-    from {
-        box-shadow: 0 0 5px #1565c0;
-    }
-    to {
-        box-shadow: 0 0 20px #448aff;
-    }
-}
-
-@keyframes nameGlow {
-    from {
-        text-shadow: 2px 2px #c62828,
-                     0 0 5px #448aff;
-    }
-    to {
-        text-shadow: 2px 2px #c62828,
-                     0 0 20px #448aff;
-    }
-}
-
-@keyframes captainShine {
-    0% {
-        transform: translateX(-120%);
-    }
-    60%, 100% {
-        transform: translateX(120%);
-    }
-}
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-    .captain-card,
-    .captain-shield,
-    .captain-name,
-    .captain-card::after,
-    .captain-card:hover .captain-shield {
-        animation: none;
+    .captain-shield {
+        transition: none;
+    }
+
+    .captain-shield:hover,
+    .captain-shield:focus {
+        transform: none;
     }
 }
 
@@ -179,15 +128,19 @@ p { margin: 12px 0; font-size: 16px; }
   <h2>Tuesday</h2>
   <!-- Replace these two placeholders with your assigned names. -->
   <div class="captain-card">
-    <div class="captain-shield">
-        <span class="captain-star">★</span>
-    </div>
 
-    <div class="captain-name">VAMSI</div>
+    <div class="captain-shield" tabindex="0">
+
+        <span class="captain-star">★</span>
+
+        <span class="captain-name">VAMSI</span>
+
+    </div>
 
     <div class="captain-subtitle">
         THE FIRST AVENGER
     </div>
+
 </div>
   <p>Harish</p>
 </section>
