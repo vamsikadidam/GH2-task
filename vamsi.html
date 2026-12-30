@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1425">
+<title>Vamsi | GH2 TT</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1425;--panel:#142238;--line:#2c425e;--text:#f1f5fb;--muted:#aebed4;--blue:#8cc6ff;--red:#d73b50}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 75% 0%,#1b365b 0,transparent 48%),var(--bg);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+header{border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:850;letter-spacing:3px;color:white}.back{font-size:.9rem}
+main{max-width:1120px;margin:auto;padding:36px 24px 48px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;padding:34px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(118deg,#15263e 0%,#182e4b 65%,#101c30 100%);position:relative;overflow:hidden}
+.hero:before{content:"";height:3px;background:linear-gradient(90deg,#d73b50,#f3f4f7,#3777bd);position:absolute;top:0;left:0;right:0}
+.identity{display:flex;align-items:center;gap:22px}
+.avatar{width:108px;height:108px;flex:0 0 108px;border-radius:50%;border:3px solid #83a9d8;display:grid;place-items:center;background:#28466b;overflow:hidden;box-shadow:0 7px 24px #0004}
+.avatar img{width:100%;height:100%;object-fit:cover}.avatar span{font-size:32px;font-weight:800;letter-spacing:1px}.avatar img[hidden],.avatar span[hidden]{display:none}
+h1{font-size:clamp(1.65rem,3.6vw,2.9rem);line-height:1.12;letter-spacing:-1px;margin:0 0 12px}
+.role{font-size:1.05rem;color:var(--blue);margin:0;font-weight:600}
+.hero-copy{color:var(--muted);max-width:57ch;margin:24px 0 0}
+.emblem{text-align:center;padding:8px 12px;min-width:200px}
+.shield{position:relative;width:148px;height:148px;margin:auto;border-radius:50%;background:radial-gradient(circle,#174b8e 0 35%,#c51d35 35.5% 49%,#e9ecf1 49.5% 65%,#bd2034 65.5% 96%,#761522 97%);box-shadow:0 12px 26px #0007,inset 0 0 15px #fff9,0 0 25px #60a5fa33;display:grid;place-items:center;cursor:pointer;transition:transform 1s cubic-bezier(.2,.7,.3,1),box-shadow .3s}
+.shield::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#fff7,transparent 45%,#0004 85%);pointer-events:none}
+.star{position:absolute;width:35%;height:35%;background:linear-gradient(140deg,#fff,#d9e5f3);clip-path:polygon(50% 0%,62% 35%,98% 35%,68% 57%,79% 93%,50% 71%,21% 93%,32% 57%,2% 35%,38% 35%)}
+.letter{position:relative;color:#123c78;font-size:1.65rem;line-height:1;font-weight:950}
+.shield:hover,.shield:focus-visible{transform:rotate(360deg);box-shadow:0 0 35px #60a5fa99,inset 0 0 15px #fff9}
+.hero-name{font-size:1.5rem;letter-spacing:5px;font-weight:900;margin-top:17px;text-shadow:2px 2px #b91c32}
+.subtitle{font-size:.65rem;letter-spacing:2px;color:var(--muted);font-weight:700}
+.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:24px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px}
+h2{font-size:1.28rem;line-height:1.35;margin:0 0 14px}h3{font-size:.9rem;color:var(--blue);margin:24px 0 10px}
+.panel p{color:var(--muted);margin:0 0 14px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.skills li{background:#1c304a;border:1px solid #304a6b;border-radius:6px;padding:5px 10px;font-size:.82rem}
+.chat-panel{padding:0;overflow:hidden}
+.chat-head{padding:17px 20px;background:#203956;display:flex;align-items:center;gap:12px}
+.bot{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#2b5890;display:grid;place-items:center;font-weight:800;border:1px solid #6f9bd1}
+.chat-head h2{margin:0;font-size:1.08rem}.chat-head small{color:#c0d1e5}
+.messages{height:275px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scrollbar-color:#4d6e92 transparent}
+.message{border-radius:12px;padding:11px 13px;max-width:90%;font-size:.88rem;line-height:1.55;overflow-wrap:anywhere;flex-shrink:0;white-space:pre-wrap}
+.assistant{align-self:flex-start;background:#243750;color:#eef4fc;border-bottom-left-radius:3px}
+.user{align-self:flex-end;background:#20558f;color:white;border-bottom-right-radius:3px}
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+button,input{font:inherit}
+.suggestions button{border:1px solid #4b6e98;background:transparent;color:var(--blue);border-radius:16px;padding:5px 10px;font-size:.76rem;cursor:pointer}
+.suggestions button:hover{background:#29486d}
+.chat-form{border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:8px}
+.chat-form input{min-width:0;flex:1;color:var(--text);background:#0b1729;border:1px solid #435b78;border-radius:8px;padding:10px;font-size:.88rem}
+.chat-form button{padding:8px 15px;background:#3676ba;border:none;color:white;border-radius:8px;font-weight:700;cursor:pointer}
+.chat-form button:hover{background:#4589cf}
+.disclaimer{padding:0 16px 14px;font-size:.7rem;color:var(--muted);margin:0!important}
+footer{max-width:1120px;margin:0 auto;padding:0 24px 25px;color:var(--muted);font-size:.8rem}
+@media(max-width:820px){.columns{grid-template-columns:1fr}.hero{gap:18px;padding:26px}.identity{gap:16px}.avatar{width:80px;height:80px;flex-basis:80px}.emblem{min-width:160px;padding:0}.shield{width:120px;height:120px}}
+@media(max-width:550px){main{padding:20px 14px 30px}.nav{padding:14px}.hero{grid-template-columns:1fr;gap:25px;padding:24px 18px}.emblem{grid-row:1}.identity{align-items:center}.hero-copy{margin-top:18px}.columns{gap:16px;margin-top:16px}.panel:not(.chat-panel){padding:20px}.messages{height:230px}}
+@media(prefers-reduced-motion:reduce){.shield{transition:none}.shield:hover,.shield:focus-visible{transform:none}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Main navigation"><a class="brand" href="index.html" target="_top">GH2 TT</a><a class="back" href="index.html" target="_top">← Back to schedule</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="profile-name">
+  <div>
+    <div class="identity">
+      <div class="avatar">
+        <span id="initials" aria-label="Profile photo placeholder">VK</span>
+        <img id="profilePhoto" alt="Venkata Vamsi Kadidam" hidden>
+      </div>
+      <div><h1 id="profile-name">Venkata Vamsi Kadidam</h1><p class="role">Senior GenAI &amp; Agentic AI Engineer</p></div>
+    </div>
+    <p class="hero-copy">I build enterprise AI applications that turn complex information into useful, context-aware answers. My professional experience spans 11+ years across software development, data science and AI engineering.</p>
+  </div>
+  <div class="emblem">
+    <div class="shield" tabindex="0" role="img" aria-label="Red, white and blue shield with a white star and V emblem. Hover or focus to rotate."><div class="star"></div><span class="letter">V</span></div>
+    <div class="hero-name">VAMSI</div><div class="subtitle">THE FIRST AVENGER</div>
+  </div>
+</section>
+<div class="columns">
+<section class="panel" aria-labelledby="about-heading">
+  <h2 id="about-heading">About me</h2>
+  <p>I specialize in Generative AI, Agentic AI, machine learning and full-stack development. I work with Python, FastAPI, retrieval-augmented generation (RAG), LLM orchestration, cloud services and modern web interfaces.</p>
+  <p>My experience includes healthcare and biotechnology, public-sector systems, financial services and retail. My recent work focuses on enterprise knowledge assistants with grounded answers, source citations, evaluation and secure application integration.</p>
+  <h3>Technical skills</h3>
+  <ul class="skills"><li>Python</li><li>FastAPI</li><li>Generative AI</li><li>Agentic AI</li><li>RAG</li><li>LangGraph</li><li>LangChain</li><li>Azure OpenAI</li><li>Azure AI Search</li><li>AWS</li><li>React</li><li>TypeScript</li><li>SQL</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li></ul>
+  <h3>Current focus</h3>
+  <p>Enterprise AI knowledge retrieval, multi-agent orchestration, evaluation and deployment. I enjoy connecting AI capabilities with practical business needs.</p>
+</section>
+<section class="panel chat-panel" aria-labelledby="chat-heading">
+  <div class="chat-head"><span class="bot" aria-hidden="true">V</span><div><h2 id="chat-heading">Ask Vamsi</h2><small>Profile assistant</small></div></div>
+  <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Chat conversation"><div class="message assistant">Hi! I'm Vamsi's profile assistant. Ask me about his experience, technical skills, projects or industry background.</div></div>
+  <div class="suggestions" aria-label="Suggested questions">
+    <button type="button">Experience?</button><button type="button">Technical skills?</button><button type="button">Current project?</button><button type="button">What is RAG?</button><button type="button">Cloud experience?</button>
+  </div>
+  <form class="chat-form" id="chatForm"><input id="question" aria-label="Your question" placeholder="Ask a profile question..." autocomplete="off" maxlength="500" required><button type="submit">Send</button></form>
+  <p class="disclaimer">Rule-based demo · Answers use predefined profile information. No external AI service or data transmission.</p>
+</section>
+</div>
+</main>
+<footer>GH2 TT · Team profile</footer>
+<script>
+// Load an optional local photo. Initials stay visible if the photo is absent.
+const photo = document.getElementById('profilePhoto');
+const initials = document.getElementById('initials');
+photo.addEventListener('load', () => { photo.hidden = false; initials.hidden = true; });
+photo.addEventListener('error', () => { photo.hidden = true; initials.hidden = false; });
+photo.src = 'images/vamsi.jpg';
+
+// Profile answers: edit these when your professional information changes.
+const facts = [
+  {pattern:/\b(contact|phone|email|address|salary|age|birthday|family)\b/i, reply:"This public profile does not include private contact details or personal information."},
+  {pattern:/\b(rag|retrieval.augmented)\b/i, reply:"RAG means retrieval-augmented generation. Vamsi's recent work uses document retrieval, hybrid search and LLM generation to produce context-aware answers with supporting sources."},
+  {pattern:/\b(current|project|projects|nmdp|healthcare assistant)\b/i, reply:"Vamsi's recent work focuses on an enterprise healthcare knowledge assistant that combines Azure OpenAI, Azure AI Search, LangGraph and RAG to help users find grounded answers."},
+  {pattern:/\b(cloud|azure|aws|kubernetes|aks|deployment|deploy)\b/i, reply:"Vamsi has worked with Azure and AWS, along with Docker, Kubernetes and CI/CD. His recent Azure AI work includes Azure OpenAI and Azure AI Search."},
+  {pattern:/\b(agent|agents|agentic|langgraph|langchain|llm|genai|generative)\b/i, reply:"Vamsi specializes in Generative AI and Agentic AI, including LangGraph orchestration, retrieval, validation and response generation for enterprise knowledge applications."},
+  {pattern:/\b(skill|skills|stack|technology|technologies|python|fastapi|react|typescript|sql|framework|frameworks)\b/i, reply:"Vamsi's skills include Python, FastAPI, GenAI, Agentic AI, RAG, LangGraph, LangChain, Azure OpenAI, Azure AI Search, AWS, React, TypeScript, SQL, Docker, Kubernetes and CI/CD."},
+  {pattern:/\b(year|years|experience|experienced|career)\b/i, reply:"Vamsi has 11+ years of professional experience spanning software development, data science and AI engineering."},
+  {pattern:/\b(domain|domains|industry|industries|client|clients|sector|sectors|retail|finance|financial|government|healthcare)\b/i, reply:"His experience spans healthcare and biotechnology, public-sector systems, financial services and retail."},
+  {pattern:/\b(shield|avenger|avengers|captain|animation|star)\b/i, reply:"The profile's red, white and blue emblem features a white star with a V for Vamsi. Hover over it or focus it with the keyboard to make it rotate."},
+  {pattern:/\b(name|who|about|intro|introduce|introduction|role|designation|title)\b/i, reply:"Venkata Vamsi Kadidam is a Senior GenAI and Agentic AI Engineer focused on enterprise AI applications, RAG and full-stack development."},
+  {pattern:/\b(hi|hello|hey)\b/i, reply:"Hello! Ask me about Vamsi's professional experience, skills or recent AI projects."},
+  {pattern:/\b(thanks|thank)\b/i, reply:"You're welcome! Feel free to ask another profile question."}
+];
+function getAnswer(question) {
+  const match = facts.find(item => item.pattern.test(question));
+  return match ? match.reply : "I don't have that information in Vamsi's profile. Try asking about experience, skills, RAG, cloud technologies or recent projects.";
+}
+const messages = document.getElementById('messages');
+function addMessage(text, type) {
+  const message = document.createElement('div');
+  message.className = 'message ' + type;
+  message.textContent = text; // Keep user input as text, never HTML.
+  messages.appendChild(message);
+}
+function ask(question) {
+  const clean = question.trim();
+  if (!clean) return;
+  addMessage(clean, 'user');
+  addMessage(getAnswer(clean), 'assistant');
+  messages.scrollTop = messages.scrollHeight;
+}
+const form = document.getElementById('chatForm');
+const input = document.getElementById('question');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  ask(input.value);
+  input.value = '';
+  input.focus();
+});
+document.querySelectorAll('.suggestions button').forEach(button => {
+  button.addEventListener('click', () => ask(button.textContent));
+});
+</script>
+</body>
+</html>
