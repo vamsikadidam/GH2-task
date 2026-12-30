@@ -15,12 +15,15 @@ p { margin: 12px 0; font-size: 16px; }
 
 /* Captain America - Vamsi */
 
+
+/* Captain America - Vamsi */
+
 .captain-card {
     text-align: center;
     padding: 12px 0;
 }
 
-/* Captain America Shield */
+/* Original Captain America Shield */
 
 .captain-shield {
     position: relative;
@@ -31,11 +34,11 @@ p { margin: 12px 0; font-size: 16px; }
 
     background: radial-gradient(
         circle,
-        #174d98 0% 35%,
-        #cc2034 36% 49%,
-        #e8edf5 50% 65%,
-        #c51c31 66% 94%,
-        #790f1c 95% 100%
+        #15488d 0% 35%,
+        #b91c30 35.5% 49%,
+        #e5e9f0 49.5% 65%,
+        #b91c30 65.5% 96%,
+        #690b18 97% 100%
     );
 
     display: flex;
@@ -44,57 +47,98 @@ p { margin: 12px 0; font-size: 16px; }
 
     box-shadow:
         inset 0 0 12px #ffffff99,
-        0 0 20px #4388f077,
-        0 8px 15px #0008;
+        0 0 25px #3b82f677,
+        0 8px 18px #0009;
 
     cursor: pointer;
 
     transition:
-        transform 1s cubic-bezier(0.2, 0.7, 0.3, 1),
+        transform 1s ease-in-out,
         box-shadow 0.4s;
 }
 
-/* White Star */
+/* Metallic Shield Reflection */
+
+.captain-shield::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff55,
+        transparent 45%,
+        #00000044 85%
+    );
+
+    pointer-events: none;
+}
+
+/* Original White Five-Pointed Star */
 
 .captain-star {
     position: absolute;
-    font-size: 60px;
-    color: white;
-    opacity: 0.8;
+    width: 35%;
+    height: 35%;
 
-    text-shadow: 0 0 10px #ffffff55;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #d4deec
+    );
+
+    clip-path: polygon(
+        50% 0%,
+        61.8% 35%,
+        98% 35%,
+        68% 57%,
+        79% 93%,
+        50% 71%,
+        21% 93%,
+        32% 57%,
+        2% 35%,
+        38.2% 35%
+    );
 }
 
-/* Vamsi Name Inside Shield */
+/* Letter V on the White Star */
 
-.captain-name {
+.captain-letter {
     position: relative;
     z-index: 1;
 
     font-family: Arial, sans-serif;
-    font-size: 21px;
+    font-size: 23px;
     font-weight: 900;
-    letter-spacing: 3px;
+    color: #123d79;
 
-    color: white;
-    background: #10294ddd;
-
-    padding: 4px 8px;
-    border-radius: 3px;
-
-    text-shadow: 1px 2px 3px black;
+    text-shadow: 0 1px 1px white;
 }
 
-/* Subtitle Below Shield */
+/* VAMSI below the shield */
+
+.captain-name {
+    margin-top: 18px;
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: white;
+
+    text-shadow:
+        2px 2px #b91c32,
+        0 0 15px #448aff;
+}
+
+/* The First Avenger */
 
 .captain-subtitle {
-    margin-top: 15px;
+    margin-top: 6px;
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 2px;
-
-    color: #d8e5ff;
-    text-shadow: 0 0 10px #448aff;
+    color: #c5d4eb;
 }
 
 /* Shield Rotation on Hover */
@@ -104,7 +148,7 @@ p { margin: 12px 0; font-size: 16px; }
     transform: rotate(360deg);
 
     box-shadow:
-        0 0 35px #529aff,
+        0 0 40px #60a5fa,
         inset 0 0 12px #ffffff99;
 }
 
@@ -131,11 +175,13 @@ p { margin: 12px 0; font-size: 16px; }
 
     <div class="captain-shield" tabindex="0">
 
-        <span class="captain-star">★</span>
+        <div class="captain-star"></div>
 
-        <span class="captain-name">VAMSI</span>
+        <span class="captain-letter">V</span>
 
     </div>
+
+    <div class="captain-name">VAMSI</div>
 
     <div class="captain-subtitle">
         THE FIRST AVENGER
@@ -146,3 +192,8 @@ p { margin: 12px 0; font-size: 16px; }
 </section>
 </body>
 </html>
+
+
+
+
+
