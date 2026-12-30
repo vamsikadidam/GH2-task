@@ -1,168 +1,292 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GH2 TT | Weekly Schedule</title>
+<title>GH2 TT | Smart Weekly Dashboard</title>
 
 <style>
-/* GLOBAL STYLES */
-* {
-  box-sizing: border-box;
-}
-
+/* ========== THEME ========== */
 :root {
   color-scheme: dark;
+  --text: #f8fafc;
+  --muted: #b8c5da;
+  --glass: rgba(255,255,255,.08);
+  --border: rgba(255,255,255,.19);
+  --panel: rgba(12,18,42,.75);
+  --background: linear-gradient(
+    125deg,#080c1c,#251448,#092b48,#321448
+  );
 }
+
+body.light {
+  color-scheme: light;
+  --text: #17213b;
+  --muted: #506080;
+  --glass: rgba(255,255,255,.65);
+  --border: rgba(255,255,255,.85);
+  --panel: rgba(255,255,255,.78);
+  --background: linear-gradient(
+    125deg,#dbeafe,#f5d0fe,#ccfbf1,#fce7f3
+  );
+}
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  color: white;
-  background: linear-gradient(
-    125deg,
-    #080c1c,
-    #161438,
-    #091b35,
-    #201039
-  );
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--background);
   background-size: 300% 300%;
-  animation: gradientMove 16s ease infinite;
+  animation: backgroundMove 17s ease infinite;
   overflow-x: hidden;
+  transition: color .3s, background .3s;
 }
 
-/* ANIMATED GRADIENT */
-@keyframes gradientMove {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+button {
+  font: inherit;
+  cursor: pointer;
 }
 
-/* FLOATING BACKGROUND ORBS */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }
+
+@keyframes backgroundMove {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ========== FLOATING BACKGROUND ========== */
 .orb {
   position: fixed;
+  width: 350px;
+  height: 350px;
   border-radius: 50%;
-  filter: blur(75px);
-  opacity: 0.4;
+  filter: blur(80px);
+  opacity: .35;
   pointer-events: none;
   z-index: 0;
-  animation: float 10s ease-in-out infinite;
+  animation: floating 11s ease-in-out infinite;
 }
 
 .orb1 {
-  width: 350px;
-  height: 350px;
-  background: #8b5cf6;
-  top: -100px;
-  left: -100px;
+  background: #a855f7;
+  top: -120px;
+  left: -110px;
 }
 
 .orb2 {
-  width: 320px;
-  height: 320px;
   background: #06b6d4;
-  right: -100px;
-  top: 30%;
+  right: -110px;
+  top: 35%;
   animation-delay: -4s;
 }
 
 .orb3 {
-  width: 300px;
-  height: 300px;
   background: #ec4899;
-  bottom: -100px;
-  left: 35%;
+  bottom: -120px;
+  left: 30%;
   animation-delay: -7s;
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(20px, -35px);
-  }
+@keyframes floating {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(30px,-35px); }
 }
 
-/* MAIN CONTAINER */
+/* ========== FIREWORKS BACKGROUND ========== */
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .99;
+}
+
+body.light #fireworksCanvas {
+  display: none;
+}
+
+/* ========== MAIN LAYOUT ========== */
 main {
   position: relative;
   z-index: 1;
   max-width: 1250px;
-  margin: 0 auto;
-  padding: 55px 25px 35px;
+  margin: auto;
+  padding: 32px 24px 40px;
 }
 
-/* HEADER */
-header {
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.15);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand {
+  color: #a78bfa;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.theme-button {
+  padding: 11px 18px;
+  border-radius: 30px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--glass);
+}
+
+/* ========== HERO ========== */
+.hero {
   text-align: center;
-  margin-bottom: 55px;
-  animation: fadeUp 1s ease both;
+  padding: 48px 10px 38px;
+  animation: fadeUp .8s ease both;
 }
 
-.top-badge {
+.badge {
   display: inline-block;
-  padding: 10px 22px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 50px;
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+  padding: 9px 20px;
+  border-radius: 40px;
   color: #c4b5fd;
+  background: rgba(139,92,246,.15);
+  border: 1px solid rgba(167,139,250,.4);
   font-size: 12px;
-  font-weight: 700;
   letter-spacing: 2px;
+  font-weight: 700;
 }
+
+body.light .badge { color: #6d28d9; }
 
 h1 {
-  font-size: clamp(52px, 9vw, 90px);
-  font-weight: 800;
+  font-size: clamp(52px,9vw,90px);
+  margin: 15px 0 5px;
   letter-spacing: -3px;
-  margin: 20px 0 10px;
-
   background: linear-gradient(
-    90deg,
-    #38bdf8,
-    #a78bfa,
-    #f472b6,
-    #38bdf8
+    90deg,#38bdf8,#a78bfa,#f472b6,#38bdf8
   );
-
   background-size: 300%;
+  color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-
   animation: shine 6s linear infinite;
 }
 
 @keyframes shine {
-  from {
-    background-position: 0%;
-  }
-  to {
-    background-position: 300%;
-  }
+  to { background-position: 300%; }
 }
 
 .subtitle {
-  color: #cbd5e1;
-  font-size: 17px;
-  letter-spacing: 1px;
+  color: var(--muted);
+  font-size: 16px;
 }
 
-/* SECTION HEADING */
+.clock-panel {
+  max-width: 440px;
+  margin: 24px auto 0;
+  padding: 20px;
+}
+
+#clock {
+  font-size: clamp(30px,6vw,42px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+#todayDate {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ========== DASHBOARD WIDGETS ========== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+  margin: 15px 0 40px;
+}
+
+.widget {
+  padding: 25px;
+  min-width: 0;
+}
+
+.widget-label {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.widget h2 {
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.widget p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#countdown {
+  font-size: 30px;
+  font-weight: 800;
+  color: #c084fc;
+  font-variant-numeric: tabular-nums;
+}
+
+#progressPercent {
+  font-size: 28px;
+  font-weight: bold;
+  color: #34d399;
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: 30px;
+  background: rgba(128,128,128,.25);
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,#38bdf8,#a78bfa,#34d399
+  );
+  transition: width .6s ease;
+}
+
+/* ========== FILTER BUTTONS ========== */
 .section-heading {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 15px;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .section-heading h2 {
@@ -170,16 +294,38 @@ h1 {
   font-size: 25px;
 }
 
-.week-pill {
-  padding: 9px 16px;
-  border-radius: 30px;
-  border: 1px solid rgba(255,255,255,0.18);
-  background: rgba(255,255,255,0.07);
-  font-size: 13px;
-  color: #cbd5e1;
+.controls,
+.view-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
-/* CENTERED SCHEDULE LAYOUT */
+.filter-btn,
+.view-btn {
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--text);
+  border-radius: 30px;
+  padding: 10px 16px;
+  transition: transform .2s, background .2s;
+}
+
+.filter-btn:hover,
+.view-btn:hover {
+  transform: translateY(-3px);
+}
+
+.filter-btn.active,
+.view-btn.active {
+  background: linear-gradient(120deg,#7c3aed,#2563eb);
+  border-color: #a78bfa;
+  color: white;
+}
+
+/* ========== CENTERED WEEKDAY CARDS ========== */
 .schedule {
   display: flex;
   flex-wrap: wrap;
@@ -187,154 +333,254 @@ h1 {
   gap: 25px;
 }
 
-/* GLASSMORPHISM DAY CARDS */
 .day-card {
-  position: relative;
-
-  /* 3 cards on desktop, 2 centered below */
   flex: 0 1 calc((100% - 50px) / 3);
-
   min-width: 0;
   padding: 22px;
-  border-radius: 24px;
-
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.17);
-
-  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
-
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
+  position: relative;
   overflow: hidden;
-
+  animation: fadeUp .8s ease both;
   transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-
-  animation: fadeUp 0.8s ease both;
+    transform .3s,
+    box-shadow .3s,
+    border-color .3s;
 }
 
-/* STAGGERED ANIMATIONS */
-.day-card:nth-child(1) {
-  animation-delay: 0.1s;
-}
+.day-card:nth-child(2) { animation-delay: .1s; }
+.day-card:nth-child(3) { animation-delay: .2s; }
+.day-card:nth-child(4) { animation-delay: .3s; }
+.day-card:nth-child(5) { animation-delay: .4s; }
 
-.day-card:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.day-card:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-.day-card:nth-child(4) {
-  animation-delay: 0.4s;
-}
-
-.day-card:nth-child(5) {
-  animation-delay: 0.5s;
-}
-
-/* CARD HOVER EFFECTS */
 .day-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-9px);
   border-color: var(--accent);
-
-  box-shadow:
-    0 15px 45px rgba(0,0,0,0.35),
-    0 0 25px var(--glow);
+  box-shadow: 0 15px 35px var(--glow);
 }
 
-/* INDIVIDUAL DAY COLORS */
-.monday {
-  --accent: #38bdf8;
-  --glow: rgba(56,189,248,0.2);
-}
-
-.tuesday {
-  --accent: #c084fc;
-  --glow: rgba(192,132,252,0.25);
-}
-
-.wednesday {
-  --accent: #34d399;
-  --glow: rgba(52,211,153,0.2);
-}
-
-.thursday {
-  --accent: #fbbf24;
-  --glow: rgba(251,191,36,0.2);
-}
-
-.friday {
-  --accent: #fb7185;
-  --glow: rgba(251,113,133,0.2);
-}
-
-/* GLOWING TOP BORDER */
 .day-card::before {
   content: "";
+  display: block;
   position: absolute;
   top: 0;
   left: 12%;
   width: 76%;
-  height: 3px;
+  height: 4px;
+  border-radius: 5px;
   background: var(--accent);
   box-shadow: 0 0 18px var(--accent);
-  border-radius: 5px;
 }
 
-/* CARD HEADER */
+.monday {
+  --accent: #38bdf8;
+  --glow: rgba(56,189,248,.2);
+}
+
+.tuesday {
+  --accent: #c084fc;
+  --glow: rgba(192,132,252,.25);
+}
+
+.wednesday {
+  --accent: #34d399;
+  --glow: rgba(52,211,153,.2);
+}
+
+.thursday {
+  --accent: #fbbf24;
+  --glow: rgba(251,191,36,.2);
+}
+
+.friday {
+  --accent: #fb7185;
+  --glow: rgba(251,113,133,.2);
+}
+
+.day-card.is-today {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 25px var(--glow);
+}
+
+.day-card.is-today::after {
+  content: "TODAY";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 5px 9px;
+  border-radius: 20px;
+  color: #09111f;
+  background: var(--accent);
+}
+
 .card-header {
+  margin: 8px 0 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
 }
 
 .card-header h3 {
-  font-size: 21px;
-  margin: 0;
   color: var(--accent);
+  margin: 0;
+  font-size: 22px;
 }
 
 .day-number {
+  color: var(--muted);
   font-size: 12px;
-  font-weight: 700;
-  color: #cbd5e1;
-  background: rgba(255,255,255,0.09);
   padding: 6px 10px;
   border-radius: 20px;
+  background: rgba(128,128,128,.12);
 }
 
-/* TEAMMATE HTML CONTENT */
+.day-card.is-today .day-number {
+  visibility: hidden;
+}
+
 iframe {
   display: block;
   width: 100%;
-  height: 240px;
+  height: 220px;
   border: none;
   border-radius: 14px;
   background: #111827;
 }
 
-/* FOOTER */
-footer {
-  text-align: center;
-  margin-top: 60px;
-  padding: 25px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  color: #94a3b8;
+/* ========== SESSION CHECKLIST ========== */
+.card-subheading {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 20px 0 12px;
+  font-weight: 600;
+}
+
+.session-list {
+  display: grid;
+  gap: 9px;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(128,128,128,.07);
   font-size: 13px;
 }
 
-/* ENTRANCE ANIMATIONS */
+.session-item input {
+  accent-color: #a78bfa;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.session-item span {
+  flex: 1;
+  min-width: 0;
+}
+
+.session-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.session-item.done span {
+  opacity: .55;
+  text-decoration: line-through;
+}
+
+/* ========== WEEKLY CALENDAR ========== */
+.calendar-container {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(180px,1fr));
+  gap: 14px;
+  min-width: 920px;
+}
+
+.calendar-day {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.calendar-day.current {
+  border: 2px solid #a78bfa;
+}
+
+.calendar-day h3 {
+  text-align: center;
+  margin: 5px 0 20px;
+}
+
+.calendar-event {
+  padding: 12px;
+  border-left: 4px solid var(--event-color);
+  background: var(--glass);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.calendar-event strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.calendar-event small {
+  color: var(--muted);
+}
+
+.calendar-event.completed {
+  opacity: .5;
+}
+
+/* ========== CONFETTI ========== */
+.confetti-piece {
+  position: fixed;
+  top: -25px;
+  left: var(--x);
+  width: 10px;
+  height: 15px;
+  background: var(--color);
+  z-index: 9999;
+  pointer-events: none;
+  animation: confettiFall var(--duration) linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translate(var(--drift),110vh)
+               rotate(var(--rotation));
+    opacity: 0;
+  }
+}
+
+/* ========== FOOTER ========== */
+footer {
+  text-align: center;
+  margin-top: 55px;
+  padding: 25px 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(25px);
   }
   to {
     opacity: 1;
@@ -342,43 +588,33 @@ footer {
   }
 }
 
-/* TABLET LAYOUT */
-@media (max-width: 950px) {
+/* ========== RESPONSIVE ========== */
+@media(max-width: 950px) {
   .day-card {
     flex-basis: calc((100% - 25px) / 2);
   }
 }
 
-/* MOBILE LAYOUT */
-@media (max-width: 600px) {
-  main {
-    padding: 35px 16px;
+@media(max-width: 650px) {
+  main { padding: 22px 15px; }
+  .hero { padding: 35px 5px; }
+  .stats { grid-template-columns: 1fr; }
+  .day-card { flex-basis: 100%; }
+
+  .section-heading {
+    justify-content: center;
+    text-align: center;
   }
 
-  header {
-    margin-bottom: 40px;
-  }
+  iframe { height: 250px; }
 
-  .schedule {
-    gap: 20px;
-  }
-
-  .day-card {
-    flex-basis: 100%;
-    padding: 18px;
-  }
-
-  iframe {
-    height: 270px;
-  }
-
-  .section-heading h2 {
-    font-size: 21px;
+  .filter-btn {
+    padding: 9px 12px;
+    font-size: 13px;
   }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
@@ -391,118 +627,949 @@ footer {
 
 <body>
 
-<!-- ANIMATED FLOATING ORBS -->
+<!-- ANIMATED BACKGROUND -->
 <div class="orb orb1" aria-hidden="true"></div>
 <div class="orb orb2" aria-hidden="true"></div>
 <div class="orb orb3" aria-hidden="true"></div>
 
+<!-- FIREWORKS: DARK MODE ONLY -->
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
 <main>
+  <nav class="topbar" aria-label="Dashboard controls">
+    <div class="brand">✦ GH2 TT</div>
+    <button class="theme-button" id="themeToggle"
+            type="button" aria-pressed="false">
+      ☀️ Light Mode
+    </button>
+  </nav>
 
-  <!-- MAIN HEADER -->
-  <header>
-    <span class="top-badge">
-      ✦ TEAM GH2 • WEEKLY PLANNER
-    </span>
-
+  <header class="hero">
+    <span class="badge">✦ TEAM GH2 • WEEKLY PLANNER</span>
     <h1>GH2 TT</h1>
-
     <p class="subtitle">
       Plan your week. Stay inspired. Achieve more.
     </p>
+
+    <div class="clock-panel glass">
+      <div id="clock">--:--:--</div>
+      <div id="todayDate">Loading date...</div>
+    </div>
   </header>
 
-  <!-- WEEKLY SCHEDULE -->
-  <section aria-label="Weekly timetable">
+  <!-- DASHBOARD WIDGETS -->
+  <section class="stats" aria-label="Schedule statistics">
+
+    <div class="widget glass">
+      <div class="widget-label">⏳ Next Session</div>
+      <h2 id="nextClass">Finding next session...</h2>
+      <div id="countdown">--:--:--</div>
+      <p id="nextInfo">Upcoming schedule</p>
+    </div>
+
+    <div class="widget glass">
+      <div class="widget-label">🎯 Today's Progress</div>
+      <h2 id="progressLabel">Daily completion</h2>
+      <div id="progressPercent">0%</div>
+
+      <div class="progress-track"
+           id="progressTrack"
+           role="progressbar"
+           aria-label="Today's session progress"
+           aria-valuemin="0"
+           aria-valuemax="100"
+           aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <p id="progressText">Loading progress...</p>
+    </div>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section aria-label="Weekly schedule">
 
     <div class="section-heading">
       <h2>✦ Your Weekly Schedule</h2>
-
-      <span class="week-pill">
-        Monday — Friday
-      </span>
+      <span class="badge">MONDAY — FRIDAY</span>
     </div>
 
-    <div class="schedule">
+    <div class="controls" aria-label="Filter by weekday">
+      <button class="filter-btn active"
+              data-day="all" aria-pressed="true">
+        All Days
+      </button>
+      <button class="filter-btn"
+              data-day="monday" aria-pressed="false">Mon</button>
+      <button class="filter-btn"
+              data-day="tuesday" aria-pressed="false">Tue</button>
+      <button class="filter-btn"
+              data-day="wednesday" aria-pressed="false">Wed</button>
+      <button class="filter-btn"
+              data-day="thursday" aria-pressed="false">Thu</button>
+      <button class="filter-btn"
+              data-day="friday" aria-pressed="false">Fri</button>
+    </div>
 
-      <!-- MONDAY -->
-      <article class="day-card monday">
+    <div class="view-controls">
+      <button class="view-btn active"
+              id="cardViewBtn" aria-pressed="true">
+        ▦ Card View
+      </button>
+
+      <button class="view-btn"
+              id="calendarViewBtn" aria-pressed="false">
+        ▦ Calendar View
+      </button>
+    </div>
+
+    <!-- ORIGINAL FIVE IFRAME FILES -->
+    <div class="schedule" id="cardView">
+
+      <article class="day-card glass monday"
+               data-day="monday">
         <div class="card-header">
           <h3>Monday</h3>
           <span class="day-number">01</span>
         </div>
-
-        <iframe
-          src="monday.html"
-          title="Monday schedule"
-          loading="lazy">
-        </iframe>
+        <iframe src="monday.html"
+                title="Monday Schedule" loading="lazy"></iframe>
+        <div class="card-subheading">SESSION CHECKLIST</div>
+        <div class="session-list" id="mondaySessions"></div>
       </article>
 
-      <!-- TUESDAY -->
-      <article class="day-card tuesday">
+      <article class="day-card glass tuesday"
+               data-day="tuesday">
         <div class="card-header">
           <h3>Tuesday</h3>
           <span class="day-number">02</span>
         </div>
-
-        <iframe
-          src="tuesday.html"
-          title="Tuesday schedule"
-          loading="lazy">
-        </iframe>
+        <iframe src="tuesday.html"
+                title="Tuesday Schedule" loading="lazy"></iframe>
+        <div class="card-subheading">SESSION CHECKLIST</div>
+        <div class="session-list" id="tuesdaySessions"></div>
       </article>
 
-      <!-- WEDNESDAY -->
-      <article class="day-card wednesday">
+      <article class="day-card glass wednesday"
+               data-day="wednesday">
         <div class="card-header">
           <h3>Wednesday</h3>
           <span class="day-number">03</span>
         </div>
-
-        <iframe
-          src="wednesday.html"
-          title="Wednesday schedule"
-          loading="lazy">
-        </iframe>
+        <iframe src="wednesday.html"
+                title="Wednesday Schedule" loading="lazy"></iframe>
+        <div class="card-subheading">SESSION CHECKLIST</div>
+        <div class="session-list" id="wednesdaySessions"></div>
       </article>
 
-      <!-- THURSDAY -->
-      <article class="day-card thursday">
+      <article class="day-card glass thursday"
+               data-day="thursday">
         <div class="card-header">
           <h3>Thursday</h3>
           <span class="day-number">04</span>
         </div>
-
-        <iframe
-          src="thursday.html"
-          title="Thursday schedule"
-          loading="lazy">
-        </iframe>
+        <iframe src="thursday.html"
+                title="Thursday Schedule" loading="lazy"></iframe>
+        <div class="card-subheading">SESSION CHECKLIST</div>
+        <div class="session-list" id="thursdaySessions"></div>
       </article>
 
-      <!-- FRIDAY -->
-      <article class="day-card friday">
+      <article class="day-card glass friday"
+               data-day="friday">
         <div class="card-header">
           <h3>Friday</h3>
           <span class="day-number">05</span>
         </div>
-
-        <iframe
-          src="friday.html"
-          title="Friday schedule"
-          loading="lazy">
-        </iframe>
+        <iframe src="friday.html"
+                title="Friday Schedule" loading="lazy"></iframe>
+        <div class="card-subheading">SESSION CHECKLIST</div>
+        <div class="session-list" id="fridaySessions"></div>
       </article>
 
     </div>
+
+    <!-- WEEKLY CALENDAR -->
+    <div class="calendar-container glass"
+         id="calendarView" hidden>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
   </section>
 
-  <!-- FOOTER -->
   <footer>
     ✦ GH2 TT | Designed & Built by Team GH2
   </footer>
-
 </main>
 
+<script>
+/* =========================================
+   1. EDIT YOUR REAL CLASS TIMES HERE
+   These are demonstration schedules.
+   ========================================= */
+
+const scheduleData = {
+  monday: [
+    { time: "09:00", title: "Morning Session" },
+    { time: "11:00", title: "Workshop" },
+    { time: "14:00", title: "Team Practice" }
+  ],
+  tuesday: [
+    { time: "09:30", title: "Development Session" },
+    { time: "11:30", title: "Project Work" },
+    { time: "15:00", title: "Team Discussion" }
+  ],
+  wednesday: [
+    { time: "10:00", title: "Technical Session" },
+    { time: "13:00", title: "Lab Practice" },
+    { time: "15:30", title: "Review" }
+  ],
+  thursday: [
+    { time: "09:00", title: "Group Project" },
+    { time: "12:00", title: "Development Lab" },
+    { time: "14:30", title: "Testing" }
+  ],
+  friday: [
+    { time: "10:00", title: "Weekly Review" },
+    { time: "12:00", title: "Team Meeting" },
+    { time: "15:00", title: "Project Updates" }
+  ]
+};
+
+const weekdays = [
+  "monday", "tuesday", "wednesday",
+  "thursday", "friday"
+];
+
+const dayColors = {
+  monday: "#38bdf8",
+  tuesday: "#c084fc",
+  wednesday: "#34d399",
+  thursday: "#fbbf24",
+  friday: "#fb7185"
+};
+
+/* =========================================
+   2. PROGRESS STORAGE
+   ========================================= */
+
+const STORAGE_KEY = "gh2-progress-v1";
+const THEME_KEY = "gh2-theme";
+
+function loadProgress() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    ) || {};
+  } catch {
+    return {};
+  }
+}
+
+let progress = loadProgress();
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY, JSON.stringify(progress)
+    );
+  } catch {}
+}
+
+function getWeekKey(date = new Date()) {
+  const monday = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
+
+  monday.setDate(
+    monday.getDate() - (monday.getDay() + 6) % 7
+  );
+
+  const year = monday.getFullYear();
+  const month = String(
+    monday.getMonth() + 1
+  ).padStart(2, "0");
+  const day = String(
+    monday.getDate()
+  ).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function sessionKey(day, index) {
+  return `${getWeekKey()}-${day}-${index}`;
+}
+
+function isCompleted(day, index) {
+  return Boolean(progress[sessionKey(day, index)]);
+}
+
+/* =========================================
+   3. CLOCK AND TODAY HIGHLIGHT
+   ========================================= */
+
+function getTodayName() {
+  return new Date().toLocaleDateString("en-US", {
+    weekday: "long"
+  }).toLowerCase();
+}
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+
+  document.getElementById("todayDate").textContent =
+    now.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+}
+
+function highlightToday() {
+  const today = getTodayName();
+
+  document.querySelectorAll(".day-card")
+    .forEach(card => {
+      card.classList.toggle(
+        "is-today", card.dataset.day === today
+      );
+    });
+}
+
+/* =========================================
+   4. DARK/LIGHT MODE
+   ========================================= */
+
+const themeButton = document.getElementById("themeToggle");
+
+let savedTheme = "dark";
+
+try {
+  savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+} catch {}
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+
+  document.body.classList.toggle("light", isLight);
+
+  themeButton.textContent = isLight
+    ? "🌙 Dark Mode"
+    : "☀️ Light Mode";
+
+  themeButton.setAttribute(
+    "aria-pressed", String(isLight)
+  );
+
+  // Also controls the fireworks!
+  syncFireworks();
+}
+
+themeButton.addEventListener("click", () => {
+  const nextTheme =
+    document.body.classList.contains("light")
+      ? "dark"
+      : "light";
+
+  applyTheme(nextTheme);
+
+  try {
+    localStorage.setItem(THEME_KEY, nextTheme);
+  } catch {}
+});
+
+/* =========================================
+   5. DAY FILTER
+   ========================================= */
+
+let selectedDay = "all";
+
+document.querySelectorAll(".filter-btn")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      selectedDay = button.dataset.day;
+
+      document.querySelectorAll(".filter-btn")
+        .forEach(btn => {
+          const active = btn === button;
+
+          btn.classList.toggle("active", active);
+          btn.setAttribute(
+            "aria-pressed", String(active)
+          );
+        });
+
+      applyDayFilter();
+    });
+  });
+
+function applyDayFilter() {
+  document.querySelectorAll(".day-card")
+    .forEach(card => {
+      card.hidden =
+        selectedDay !== "all" &&
+        card.dataset.day !== selectedDay;
+    });
+
+  document.querySelectorAll(".calendar-day")
+    .forEach(column => {
+      column.hidden =
+        selectedDay !== "all" &&
+        column.dataset.day !== selectedDay;
+    });
+
+  const grid = document.getElementById("calendarGrid");
+
+  grid.style.gridTemplateColumns =
+    selectedDay === "all"
+      ? "repeat(5,minmax(180px,1fr))"
+      : "minmax(220px,1fr)";
+
+  grid.style.minWidth =
+    selectedDay === "all" ? "920px" : "0";
+}
+
+/* =========================================
+   6. CARD/CALENDAR VIEW
+   ========================================= */
+
+const cardView = document.getElementById("cardView");
+const calendarView = document.getElementById("calendarView");
+
+const cardButton = document.getElementById("cardViewBtn");
+const calendarButton =
+  document.getElementById("calendarViewBtn");
+
+function switchView(view) {
+  const showCalendar = view === "calendar";
+
+  cardView.hidden = showCalendar;
+  calendarView.hidden = !showCalendar;
+
+  cardButton.classList.toggle("active", !showCalendar);
+  calendarButton.classList.toggle("active", showCalendar);
+
+  cardButton.setAttribute(
+    "aria-pressed", String(!showCalendar)
+  );
+  calendarButton.setAttribute(
+    "aria-pressed", String(showCalendar)
+  );
+}
+
+cardButton.addEventListener(
+  "click", () => switchView("cards")
+);
+calendarButton.addEventListener(
+  "click", () => switchView("calendar")
+);
+
+/* =========================================
+   7. SESSION CHECKLIST
+   ========================================= */
+
+function formatTime(time) {
+  const [hours, minutes] = time.split(":").map(Number);
+  const date = new Date();
+
+  date.setHours(hours, minutes, 0, 0);
+
+  return date.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+}
+
+function renderSessions() {
+  weekdays.forEach(day => {
+    const container =
+      document.getElementById(day + "Sessions");
+
+    container.replaceChildren();
+
+    if (!scheduleData[day].length) {
+      container.textContent = "No sessions scheduled.";
+      return;
+    }
+
+    scheduleData[day].forEach((session, index) => {
+      const label = document.createElement("label");
+      label.className = "session-item";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = isCompleted(day, index);
+
+      const description = document.createElement("span");
+      description.textContent = session.title;
+
+      const time = document.createElement("small");
+      time.textContent = formatTime(session.time);
+
+      description.appendChild(time);
+      label.append(checkbox, description);
+
+      label.classList.toggle("done", checkbox.checked);
+
+      checkbox.addEventListener("change", () => {
+        const key = sessionKey(day, index);
+
+        if (checkbox.checked) {
+          progress[key] = true;
+        } else {
+          delete progress[key];
+        }
+
+        saveProgress();
+        renderSessions();
+        renderCalendar();
+        updateProgress();
+
+        const allDone =
+          scheduleData[day].length > 0 &&
+          scheduleData[day].every((_, i) =>
+            isCompleted(day, i)
+          );
+
+        if (checkbox.checked && allDone) {
+          launchConfetti();
+        }
+      });
+
+      container.appendChild(label);
+    });
+  });
+}
+
+/* =========================================
+   8. PROGRESS TRACKER
+   ========================================= */
+
+function updateProgress() {
+  const today = getTodayName();
+  const sessions = scheduleData[today] || [];
+
+  const completed = sessions.filter((_, index) =>
+    isCompleted(today, index)
+  ).length;
+
+  const percentage = sessions.length
+    ? Math.round(completed / sessions.length * 100)
+    : 0;
+
+  document.getElementById("progressPercent")
+    .textContent = `${percentage}%`;
+
+  document.getElementById("progressFill")
+    .style.width = `${percentage}%`;
+
+  document.getElementById("progressTrack")
+    .setAttribute("aria-valuenow", percentage);
+
+  document.getElementById("progressLabel")
+    .textContent = sessions.length
+      ? "Today's Completion"
+      : "No Sessions Today";
+
+  document.getElementById("progressText")
+    .textContent = sessions.length
+      ? `${completed} of ${sessions.length} sessions completed`
+      : "Enjoy your free day!";
+}
+
+/* =========================================
+   9. NEXT SESSION COUNTDOWN
+   ========================================= */
+
+function getNextSession() {
+  const now = new Date();
+  let upcoming = null;
+
+  for (let offset = 0; offset <= 7; offset++) {
+    const date = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + offset
+    );
+
+    const day = date.toLocaleDateString("en-US", {
+      weekday: "long"
+    }).toLowerCase();
+
+    for (const session of scheduleData[day] || []) {
+      const [hour, minute] =
+        session.time.split(":").map(Number);
+
+      const start = new Date(date);
+      start.setHours(hour, minute, 0, 0);
+
+      if (start <= now) continue;
+
+      if (!upcoming || start < upcoming.start) {
+        upcoming = {
+          title: session.title,
+          day,
+          start
+        };
+      }
+    }
+  }
+
+  return upcoming;
+}
+
+function updateCountdown() {
+  const next = getNextSession();
+
+  const title = document.getElementById("nextClass");
+  const counter = document.getElementById("countdown");
+  const info = document.getElementById("nextInfo");
+
+  if (!next) {
+    title.textContent = "No upcoming session";
+    counter.textContent = "--:--:--";
+    info.textContent = "Nothing scheduled.";
+    return;
+  }
+
+  const diff = Math.max(0, next.start - new Date());
+  const seconds = Math.floor(diff / 1000);
+
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+
+  const pad = n => String(n).padStart(2, "0");
+
+  title.textContent = next.title;
+
+  counter.textContent = days > 0
+    ? `${days}d ${pad(hours)}:${pad(minutes)}:${pad(secs)}`
+    : `${pad(hours)}:${pad(minutes)}:${pad(secs)}`;
+
+  info.textContent =
+    next.start.toLocaleDateString("en-US", {
+      weekday: "long"
+    }) + " at " +
+    next.start.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit"
+    });
+}
+
+/* =========================================
+   10. WEEKLY CALENDAR
+   ========================================= */
+
+function renderCalendar() {
+  const grid = document.getElementById("calendarGrid");
+  const today = getTodayName();
+
+  grid.replaceChildren();
+
+  weekdays.forEach(day => {
+    const column = document.createElement("div");
+    column.className = "calendar-day";
+    column.dataset.day = day;
+
+    if (day === today) {
+      column.classList.add("current");
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      day.charAt(0).toUpperCase() + day.slice(1);
+
+    if (day === today) heading.textContent += " ✦";
+
+    column.appendChild(heading);
+
+    scheduleData[day]
+      .map((session, index) => ({ ...session, index }))
+      .sort((a,b) => a.time.localeCompare(b.time))
+      .forEach(session => {
+        const event = document.createElement("div");
+        event.className = "calendar-event";
+
+        event.style.setProperty(
+          "--event-color", dayColors[day]
+        );
+
+        if (isCompleted(day, session.index)) {
+          event.classList.add("completed");
+        }
+
+        const title = document.createElement("strong");
+        title.textContent = session.title;
+
+        const time = document.createElement("small");
+        time.textContent = formatTime(session.time);
+
+        event.append(title, time);
+        column.appendChild(event);
+      });
+
+    grid.appendChild(column);
+  });
+
+  applyDayFilter();
+}
+
+/* =========================================
+   11. CONFETTI CELEBRATION
+   ========================================= */
+
+function launchConfetti() {
+  if (window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches) return;
+
+  const colors = [
+    "#38bdf8","#c084fc","#34d399",
+    "#fbbf24","#fb7185"
+  ];
+
+  for (let i = 0; i < 75; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+
+    const random = (min,max) =>
+      Math.random() * (max-min) + min;
+
+    piece.style.setProperty(
+      "--x", random(0,100) + "vw"
+    );
+    piece.style.setProperty(
+      "--color", colors[i % colors.length]
+    );
+    piece.style.setProperty(
+      "--drift", random(-200,200) + "px"
+    );
+    piece.style.setProperty(
+      "--rotation", random(300,1100) + "deg"
+    );
+    piece.style.setProperty(
+      "--duration", random(2.5,4.5) + "s"
+    );
+
+    document.body.appendChild(piece);
+
+    piece.addEventListener(
+      "animationend",
+      () => piece.remove(),
+      { once: true }
+    );
+
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+
+/* =========================================
+   12. DARK MODE FIREWORKS
+   ========================================= */
+
+const fireworksCanvas =
+  document.getElementById("fireworksCanvas");
+
+const ctx = fireworksCanvas.getContext("2d");
+
+const fireworksColors = [
+  "#38bdf8", // Blue
+  "#a78bfa", // Purple
+  "#f472b6", // Pink
+  "#fbbf24", // Gold
+  "#34d399", // Green
+  "#ffffff"  // White
+];
+
+const motionPreference = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+let particles = [];
+let fireworksRunning = false;
+let animationFrame = null;
+let lastFireworkTime = 0;
+let nextFireworkDelay = 900;
+
+function resizeFireworks() {
+  if (!ctx) return;
+
+  const dpr = Math.min(
+    window.devicePixelRatio || 1, 2
+  );
+
+  fireworksCanvas.width =
+    Math.round(window.innerWidth * dpr);
+
+  fireworksCanvas.height =
+    Math.round(window.innerHeight * dpr);
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+function createFirework() {
+  const x = Math.random() * window.innerWidth;
+  const y = 70 +
+    Math.random() * Math.max(
+      0, window.innerHeight * .65 - 70
+    );
+
+  const color = fireworksColors[
+    Math.floor(Math.random() * fireworksColors.length)
+  ];
+
+  const count = 45;
+
+  for (let i = 0; i < count; i++) {
+    const angle = Math.PI * 2 * i / count;
+    const speed = 1 + Math.random() * 3;
+
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: .008 + Math.random() * .009,
+      size: 1.5 + Math.random() * 2,
+      color
+    });
+  }
+}
+
+function animateFireworks(timestamp) {
+  if (!fireworksRunning || !ctx) return;
+
+  ctx.clearRect(
+    0,0,window.innerWidth,window.innerHeight
+  );
+
+  if (
+    timestamp - lastFireworkTime >
+    nextFireworkDelay
+  ) {
+    createFirework();
+    lastFireworkTime = timestamp;
+    nextFireworkDelay =
+      650 + Math.random() * 800;
+  }
+
+  particles = particles.filter(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .025;
+    p.vx *= .995;
+    p.life -= p.decay;
+
+    if (p.life <= 0) return false;
+
+    ctx.globalAlpha = p.life;
+    ctx.shadowBlur = 14;
+    ctx.shadowColor = p.color;
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+
+    return true;
+  });
+
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+
+  animationFrame =
+    requestAnimationFrame(animateFireworks);
+}
+
+function syncFireworks() {
+  if (!ctx) return;
+
+  const shouldRun =
+    !document.body.classList.contains("light") &&
+    !motionPreference.matches &&
+    !document.hidden;
+
+  if (shouldRun && !fireworksRunning) {
+    resizeFireworks();
+    fireworksRunning = true;
+    lastFireworkTime = 0;
+    particles = [];
+    createFirework();
+
+    animationFrame =
+      requestAnimationFrame(animateFireworks);
+  }
+
+  if (!shouldRun && fireworksRunning) {
+    fireworksRunning = false;
+    cancelAnimationFrame(animationFrame);
+    particles = [];
+
+    ctx.clearRect(
+      0,0,window.innerWidth,window.innerHeight
+    );
+  }
+}
+
+window.addEventListener("resize", resizeFireworks);
+
+document.addEventListener(
+  "visibilitychange", syncFireworks
+);
+
+motionPreference.addEventListener(
+  "change", syncFireworks
+);
+
+/* =========================================
+   13. INITIALIZE EVERYTHING
+   ========================================= */
+
+let lastDay = getTodayName();
+let lastWeek = getWeekKey();
+
+function initialize() {
+  applyTheme(savedTheme);
+  updateClock();
+  highlightToday();
+  renderSessions();
+  renderCalendar();
+  updateProgress();
+  updateCountdown();
+}
+
+initialize();
+
+setInterval(() => {
+  updateClock();
+  updateCountdown();
+
+  const day = getTodayName();
+  const week = getWeekKey();
+
+  if (day !== lastDay || week !== lastWeek) {
+    lastDay = day;
+    lastWeek = week;
+
+    highlightToday();
+    renderSessions();
+    renderCalendar();
+    updateProgress();
+  }
+}, 1000);
+
+</script>
 </body>
 </html>
