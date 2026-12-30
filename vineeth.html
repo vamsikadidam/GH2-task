@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090f">
+<meta name="description" content="Vineeth Goditi's GenAI and AI/ML engineering profile, experience, and technical skills.">
+<title>Vineeth Goditi | GH2 TT</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #07090f;
+  --panel: #11151e;
+  --line: #393d49;
+  --text: #f1f1f3;
+  --muted: #b2b4bd;
+  --blue: #c7d2e0;
+  --cyan: #ff765e;
+  --violet: #8da7c3;
+}
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 82% 5%, #40151f 0, transparent 38%),
+    radial-gradient(ellipse at 12% 72%, #112c45 0, transparent 42%),
+    var(--bg);
+  font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+header { border-bottom: 1px solid var(--line); }
+.nav {
+  max-width: 1120px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand { color: white; font-weight: 850; letter-spacing: 3px; }
+.back { font-size: .9rem; }
+main { max-width: 1120px; margin: auto; padding: 36px 24px 48px; }
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 36px;
+  padding: 34px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(118deg, #101722 0%, #171a22 62%, #281116 100%);
+}
+.hero::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #b83b48, #d4d7dc 48%, #45698e);
+  content: "";
+}
+.hero::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(128deg, transparent 70%, #c33f4a18 70.2%, transparent 70.6%),
+    linear-gradient(42deg, transparent 82%, #9bb9d018 82.2%, transparent 82.5%);
+  content: "";
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.identity { display: flex; align-items: center; gap: 22px; }
+.avatar {
+  display: grid;
+  width: 108px;
+  height: 108px;
+  flex: 0 0 108px;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid #aeb8c6;
+  border-radius: 50%;
+  background: #293141;
+  box-shadow: 0 7px 24px #0004;
+}
+.avatar span { font-size: 30px; font-weight: 850; letter-spacing: 1px; }
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.65rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+.role { margin: 0; color: var(--blue); font-size: 1.05rem; font-weight: 600; }
+.hero-copy { max-width: 68ch; margin: 24px 0 0; color: var(--muted); }
+.emblem { min-width: 200px; padding: 8px 12px; text-align: center; }
+.ai-orb {
+  position: relative;
+  display: grid;
+  width: 148px;
+  height: 148px;
+  margin: auto;
+  place-items: center;
+  border: 1px solid #d5c6bc;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff1d2 0 2%, #ff8a55 4%, #c53645 10%, transparent 23%),
+    radial-gradient(ellipse at 50% 50%, #511923 0 27%, #1a2535 50%, #080a10 74%);
+  box-shadow: 0 12px 26px #0009, inset 0 0 18px #d6dbe044, 0 0 30px #b52e414d;
+  transition: transform .5s ease, box-shadow .3s ease;
+}
+.ai-orb::before,
+.ai-orb::after {
+  position: absolute;
+  inset: 15%;
+  border: 1px solid #d9e2ec88;
+  border-radius: 50%;
+  content: "";
+  transform: rotate(45deg) scaleX(.55);
+}
+.ai-orb::after { transform: rotate(-45deg) scaleX(.55); }
+.ai-orb:hover { transform: rotate(12deg) scale(1.03); box-shadow: 0 0 38px #b52e4177, inset 0 0 18px #d6dbe066; }
+.ai-mark { z-index: 1; color: #f8e9df; font-size: 1.65rem; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 14px #ff765e; }
+.hero-name { margin-top: 17px; font-size: 1.4rem; font-weight: 900; letter-spacing: 4px; }
+.emblem-caption { color: var(--muted); font-size: .65rem; font-weight: 700; letter-spacing: 2px; }
+.columns {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: start;
+  gap: 24px;
+  margin-top: 24px;
+}
+.left-column,
+.right-column { display: grid; gap: 24px; }
+.panel { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+h2 { margin: 0 0 14px; font-size: 1.28rem; line-height: 1.35; }
+h3 { margin: 24px 0 10px; color: var(--blue); font-size: .9rem; }
+.panel p { margin: 0 0 14px; color: var(--muted); }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.skills li {
+  padding: 5px 10px;
+  border: 1px solid #414754;
+  border-radius: 6px;
+  background: #1b202b;
+  font-size: .82rem;
+}
+.experience-list { display: grid; gap: 18px; }
+.experience-entry { padding-left: 16px; border-left: 2px solid #a83c49; }
+.experience-entry h3 { margin: 0; color: var(--text); font-size: 1rem; }
+.experience-meta { margin: 3px 0 8px !important; color: var(--blue) !important; font-size: .82rem; }
+.experience-entry p:last-child { margin-bottom: 0; }
+.contact-links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.contact-links a { overflow-wrap: anywhere; }
+.chat-panel { padding: 0; overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 17px 20px; background: linear-gradient(100deg, #40202a, #202a39); }
+.bot {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid #bd6a68;
+  border-radius: 50%;
+  background: #57242f;
+  font-weight: 800;
+}
+.chat-head h2 { margin: 0; font-size: 1.08rem; }
+.chat-head small { color: #c0d1e5; }
+.messages {
+  display: flex;
+  height: 280px;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  padding: 18px;
+  scrollbar-color: #4d6e92 transparent;
+}
+.message {
+  max-width: 90%;
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: .88rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.assistant { align-self: flex-start; border-bottom-left-radius: 3px; background: #242a35; color: #eef4fc; }
+.user { align-self: flex-end; border-bottom-right-radius: 3px; background: #62313a; color: white; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 14px; }
+button,
+input { font: inherit; }
+.suggestions button {
+  padding: 5px 10px;
+  border: 1px solid #64748b;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--blue);
+  font-size: .76rem;
+  cursor: pointer;
+}
+.suggestions button:hover { background: #303746; }
+.chat-form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.chat-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #515a6b;
+  border-radius: 8px;
+  background: #090c12;
+  color: var(--text);
+  font-size: .88rem;
+}
+.chat-form button { padding: 8px 15px; border: 0; border-radius: 8px; background: #a73543; color: white; font-weight: 700; cursor: pointer; }
+.chat-form button:hover { background: #c14750; }
+.disclaimer { margin: 0 !important; padding: 0 16px 14px; color: var(--muted); font-size: .7rem; }
+footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 25px; color: var(--muted); font-size: .8rem; }
+@media (max-width: 820px) {
+  .columns { grid-template-columns: 1fr; }
+  .hero { gap: 18px; padding: 26px; }
+  .identity { gap: 16px; }
+  .avatar { width: 80px; height: 80px; flex-basis: 80px; }
+  .emblem { min-width: 160px; padding: 0; }
+  .ai-orb { width: 120px; height: 120px; }
+}
+@media (max-width: 550px) {
+  main { padding: 20px 14px 30px; }
+  .nav { padding: 14px; }
+  .hero { grid-template-columns: 1fr; gap: 25px; padding: 24px 18px; }
+  .emblem { grid-row: 1; }
+  .identity { align-items: center; }
+  .hero-copy { margin-top: 18px; }
+  .columns { gap: 16px; margin-top: 16px; }
+  .panel:not(.chat-panel) { padding: 20px; }
+  .messages { height: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-orb { transition: none; }
+  .ai-orb:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">GH2 TT</a>
+    <a class="back" href="index.html">← Back to schedule</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="profile-name">
+    <div>
+      <div class="identity">
+        <div class="avatar" aria-label="Vineeth Goditi initials">
+          <span>VG</span>
+        </div>
+        <div>
+          <h1 id="profile-name">Vineeth Goditi</h1>
+          <p class="role">GenAI Engineer · AI/ML Engineer</p>
+        </div>
+      </div>
+      <p class="hero-copy">I’m a GenAI and AI/ML Engineer with 11+ years of experience building scalable AI systems and data platforms across financial services, healthcare, government, retail, and biotechnology. My recent work focuses on enterprise knowledge assistants, retrieval-augmented generation, and agentic AI workflows.</p>
+    </div>
+    <div class="emblem">
+      <div class="ai-orb" role="img" aria-label="Abstract blue AI network emblem">
+        <span class="ai-mark">AI</span>
+      </div>
+      <div class="hero-name">VINEETH</div>
+      <div class="emblem-caption">GENAI · ML · CLOUD</div>
+    </div>
+  </section>
+
+  <div class="columns">
+    <div class="left-column">
+      <section class="panel" aria-labelledby="about-heading">
+        <h2 id="about-heading">Profile</h2>
+        <p>I build Python-based AI applications and services, from data ingestion and retrieval through model evaluation and production deployment. I focus on grounded answers, reliable system behavior, and secure integration with enterprise platforms.</p>
+        <h3>Technical skills</h3>
+        <ul class="skills">
+          <li>Python</li><li>SQL</li><li>Generative AI</li><li>Agentic AI</li><li>RAG</li>
+          <li>LangChain</li><li>LlamaIndex</li><li>LangGraph</li><li>FastAPI</li><li>PySpark</li>
+          <li>AWS Bedrock</li><li>Azure OpenAI</li><li>Azure ML</li><li>Pinecone</li><li>FAISS</li>
+          <li>RAGAS</li><li>LangSmith</li><li>PyTorch</li><li>TensorFlow</li><li>Docker</li>
+          <li>Kubernetes</li><li>Terraform</li><li>GitHub Actions</li>
+        </ul>
+        <h3>Education</h3>
+        <p><strong>Bachelor’s in Computer Science and Engineering</strong><br>Vellore Institute of Technology</p>
+      </section>
+
+      <section class="panel" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Professional experience</h2>
+        <div class="experience-list">
+          <article class="experience-entry">
+            <h3>Gen AI Developer · Wells Fargo</h3>
+            <p class="experience-meta">Nov 2024–Present · Iselin, New Jersey</p>
+            <p>Built financial knowledge assistants with RAG, AWS Bedrock/Claude, Azure OpenAI, vector search, and evaluation workflows. Designed secure Python services and agent workflows for enterprise banking use cases.</p>
+          </article>
+          <article class="experience-entry">
+            <h3>Senior AI/ML Engineer · LA Care Health</h3>
+            <p class="experience-meta">Feb 2021–Oct 2024 · Los Angeles, California</p>
+            <p>Developed healthcare data pipelines and predictive analytics using Azure, Databricks, PySpark, and Azure Machine Learning for claims, eligibility, and operational workflows.</p>
+          </article>
+          <article class="experience-entry">
+            <h3>ML Engineer · State of Utah</h3>
+            <p class="experience-meta">Jan 2019–Feb 2021 · Salt Lake City, Utah</p>
+            <p>Built Python and scikit-learn models, AWS Glue training pipelines, and Lambda-based prediction services for government analytics.</p>
+          </article>
+          <article class="experience-entry">
+            <h3>Senior Python Developer · Publix Super Market</h3>
+            <p class="experience-meta">Sep 2017–Dec 2018 · Lakeland, Florida</p>
+            <p>Delivered Python/SQL ETL workflows, REST APIs, and retail analytics; optimized SQL workloads and reporting pipelines, reducing processing time by over 40%.</p>
+          </article>
+          <article class="experience-entry">
+            <h3>Python Developer · Biocon</h3>
+            <p class="experience-meta">Jun 2014–Jul 2017 · Bangalore, India</p>
+            <p>Created Python data-processing and ETL tools for laboratory datasets, research reporting, and scientific analysis.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="right-column">
+      <section class="panel chat-panel" aria-labelledby="chat-heading">
+        <div class="chat-head">
+          <span class="bot" aria-hidden="true">VG</span>
+          <div><h2 id="chat-heading">Ask Vineeth</h2><small>Profile assistant</small></div>
+        </div>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Chat conversation">
+          <div class="message assistant">Hi! I’m Vineeth’s profile assistant. Ask me about his experience, skills, AI projects, cloud platforms, or education.</div>
+        </div>
+        <div class="suggestions" aria-label="Suggested questions">
+          <button type="button">Experience?</button>
+          <button type="button">Technical skills?</button>
+          <button type="button">Current role?</button>
+          <button type="button">What is RAG?</button>
+          <button type="button">Education?</button>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <input id="question" aria-label="Your question" placeholder="Ask a profile question..." autocomplete="off" maxlength="500" required>
+          <button type="submit">Send</button>
+        </form>
+        <p class="disclaimer">Rule-based demo · Answers use this page’s profile information. No external AI service or data transmission.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <ul class="contact-links">
+          <li><a href="mailto:goditivin@gmail.com">goditivin@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/vineeth-goditi/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer>GH2 TT · Team profile</footer>
+<script>
+const facts = [
+  { pattern: /\b(rag|retrieval.augmented|vector search)\b/i, reply: "Vineeth builds retrieval-augmented generation systems and vector-search applications for enterprise knowledge assistants, including financial document workflows." },
+  { pattern: /\b(current|role|wells fargo|banking|financial)\b/i, reply: "Vineeth has been a Gen AI Developer at Wells Fargo since November 2024. His work includes RAG assistants, secure cloud services, agent workflows, and evaluation for financial use cases." },
+  { pattern: /\b(cloud|aws|azure|bedrock|sagemaker|deployment|terraform)\b/i, reply: "Vineeth has built cloud-native AI and data systems on AWS and Azure, using services including AWS Bedrock, SageMaker, EKS, Azure OpenAI, Azure Machine Learning, and Databricks." },
+  { pattern: /\b(agent|agentic|langgraph|langchain|llm|generative ai|genai)\b/i, reply: "Vineeth’s GenAI experience includes RAG, LangChain, LlamaIndex, LangGraph, agentic workflows, prompt engineering, and LLM evaluation." },
+  { pattern: /\b(skill|skills|stack|technology|technologies|python|fastapi|pyspark|framework)\b/i, reply: "His skills include Python, SQL, FastAPI, PySpark, LangChain, LlamaIndex, LangGraph, AWS, Azure, vector databases, Docker, Kubernetes, Terraform, RAGAS, and LangSmith." },
+  { pattern: /\b(evaluation|ragas|langsmith|hallucination|quality)\b/i, reply: "Vineeth has evaluated GenAI systems with RAGAS and LangSmith, measuring answer quality, retrieval relevance, latency, and reliability." },
+  { pattern: /\b(health|healthcare|la care|claims)\b/i, reply: "At LA Care Health, Vineeth worked on healthcare data pipelines, claims and eligibility analytics, predictive models, and Azure-based ML infrastructure." },
+  { pattern: /\b(utah|government|public sector)\b/i, reply: "At the State of Utah, Vineeth developed Python and scikit-learn models, AWS Glue pipelines, and Lambda prediction services for government analytics." },
+  { pattern: /\b(publix|retail|40 percent|40%)\b/i, reply: "At Publix, Vineeth built Python/SQL ETL and analytics workflows. His resume notes a 40%+ reduction in processing time from SQL and reporting pipeline optimization." },
+  { pattern: /\b(biocon|biotechnology|laboratory|lab)\b/i, reply: "At Biocon, Vineeth developed Python tools and ETL workflows for laboratory data processing, research reports, and scientific analysis." },
+  { pattern: /\b(education|degree|college|university|vellore|vit)\b/i, reply: "Vineeth holds a Bachelor’s degree in Computer Science and Engineering from Vellore Institute of Technology." },
+  { pattern: /\b(year|years|experience|career)\b/i, reply: "Vineeth has 11+ years of experience across GenAI, machine learning, data platforms, and Python development in financial services, healthcare, government, retail, and biotechnology." },
+  { pattern: /\b(contact|phone|email|linkedin)\b/i, reply: "Use the email or LinkedIn links in the Contact section to reach Vineeth." },
+  { pattern: /\b(name|who|about|intro|role|designation|title)\b/i, reply: "Vineeth Goditi is a GenAI and AI/ML Engineer focused on enterprise AI applications, RAG, agentic workflows, and cloud-based systems." },
+  { pattern: /\b(hi|hello|hey)\b/i, reply: "Hello! Ask me about Vineeth’s experience, technical skills, AI projects, cloud platforms, or education." },
+  { pattern: /\b(thanks|thank)\b/i, reply: "You’re welcome! Feel free to ask another profile question." }
+];
+
+function getAnswer(question) {
+  const match = facts.find((item) => item.pattern.test(question));
+  return match ? match.reply : "I don’t have that information in Vineeth’s profile. Try asking about experience, skills, RAG, cloud platforms, or education.";
+}
+
+const messages = document.getElementById("messages");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = `message ${type}`;
+  message.textContent = text;
+  messages.appendChild(message);
+}
+
+function ask(question) {
+  const clean = question.trim();
+  if (!clean) return;
+  addMessage(clean, "user");
+  addMessage(getAnswer(clean), "assistant");
+  messages.scrollTop = messages.scrollHeight;
+}
+
+const form = document.getElementById("chatForm");
+const input = document.getElementById("question");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  ask(input.value);
+  input.value = "";
+  input.focus();
+});
+
+document.querySelectorAll(".suggestions button").forEach((button) => {
+  button.addEventListener("click", () => ask(button.textContent));
+});
+</script>
+</body>
+</html>
