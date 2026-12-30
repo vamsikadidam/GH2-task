@@ -10,12 +10,28 @@ body { margin: 0; font-family: Arial, sans-serif; background: #101827; color: #f
 .day-card { width: 100%; height: 180px; padding: 22px 12px; border: 1px solid #40516a; border-radius: 14px; background: #1e293b; text-align: center; }
 h2 { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #40516a; color: #93c5fd; font-size: 19px; }
 p { margin: 12px 0; font-size: 16px; }
+.burning-name { position: relative; display: inline-block; padding: .3em .75em 0; font-size: 18px; font-weight: 700; }
+.name-text { background: linear-gradient(0deg, #a51600 0%, #ff3b00 18%, #ff9300 42%, #fff2a1 58%, #ffad00 76%, #e32800 100%); background-size: 100% 260%; background-position: 50% 100%; color: transparent; -webkit-text-fill-color: transparent; background-clip: text; -webkit-background-clip: text; filter: drop-shadow(0 0 5px #ffb000) drop-shadow(0 0 12px #ff4500); animation: text-flame .8s linear infinite alternate; }
+.flame { position: absolute; top: -.35em; font-size: 1.3em; line-height: 1; text-shadow: 0 0 10px #ff5a00; animation: flame-dance .45s ease-in-out infinite alternate; }
+.flame-left { left: .4em; }
+.flame-right { right: .4em; animation-delay: .22s; }
+@keyframes flame-dance {
+from { transform: translateY(.15em) scale(.8) rotate(-10deg); filter: brightness(.9); }
+to { transform: translateY(-.4em) scale(1.3) rotate(10deg); filter: brightness(1.4); }
+}
+@keyframes text-flame {
+from { background-position: 50% 100%; filter: drop-shadow(0 0 5px #ffb000) drop-shadow(0 0 12px #ff4500); }
+to { background-position: 50% 0%; filter: drop-shadow(0 0 8px #fff000) drop-shadow(0 0 18px #ff3500); }
+}
+@media (prefers-reduced-motion: reduce) {
+.name-text, .flame { animation: none; }
+}
 </style>
 </head>
 <body>
 <section class="day-card" aria-label="Thursday schedule">
   <h2>Thursday</h2>
-<p>Vineeth</p>
+<p><span class="burning-name"><span class="flame flame-left" aria-hidden="true">🔥</span><span class="name-text">Vineeth</span><span class="flame flame-right" aria-hidden="true">🔥</span></span></p>
 <p>Sai Teja Vemuri</p>
 </section>
 </body>
