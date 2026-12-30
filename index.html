@@ -1,40 +1,465 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GH2 TT</title>
+<title>GH2 TT | Weekly Schedule</title>
+
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #101827; color: white; font-family: Arial, sans-serif; }
-main { max-width: 960px; margin: 0 auto; padding: 48px 20px; }
-h1 { text-align: center; font-size: 42px; margin: 0 0 8px; }
-.subtitle { text-align: center; color: #a5b4c8; letter-spacing: 3px; margin: 0 0 36px; }
-.schedule { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-iframe { border: 0; width: calc((100% - 40px) / 3); height: 180px; border-radius: 14px; }
-.day-card { width: calc((100% - 40px) / 3); height: 180px; padding: 22px 12px; border: 1px solid #40516a; border-radius: 14px; background: #1e293b; text-align: center; }
-.day-card h2 { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #40516a; color: #93c5fd; font-size: 19px; }
-.day-card p { margin: 12px 0; font-size: 16px; }
-@media (max-width: 650px) {
-iframe, .day-card { width: calc((100% - 20px) / 2); }
+/* GLOBAL STYLES */
+* {
+  box-sizing: border-box;
 }
-@media (max-width: 380px) {
-iframe, .day-card { width: 100%; }
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: white;
+  background: linear-gradient(
+    125deg,
+    #080c1c,
+    #161438,
+    #091b35,
+    #201039
+  );
+  background-size: 300% 300%;
+  animation: gradientMove 16s ease infinite;
+  overflow-x: hidden;
+}
+
+/* ANIMATED BACKGROUND */
+@keyframes gradientMove {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 10s ease-in-out infinite;
+}
+
+.orb1 {
+  width: 350px;
+  height: 350px;
+  background: #8b5cf6;
+  top: -100px;
+  left: -100px;
+}
+
+.orb2 {
+  width: 320px;
+  height: 320px;
+  background: #06b6d4;
+  right: -100px;
+  top: 30%;
+  animation-delay: -4s;
+}
+
+.orb3 {
+  width: 300px;
+  height: 300px;
+  background: #ec4899;
+  bottom: -100px;
+  left: 35%;
+  animation-delay: -7s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-35px) translateX(20px);
+  }
+}
+
+/* MAIN CONTENT */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1250px;
+  margin: auto;
+  padding: 55px 25px 35px;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  margin-bottom: 55px;
+  animation: fadeUp 1s ease both;
+}
+
+.top-badge {
+  display: inline-block;
+  padding: 10px 22px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  color: #c4b5fd;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: clamp(52px, 9vw, 90px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  margin: 20px 0 10px;
+  background: linear-gradient(
+    90deg,
+    #38bdf8,
+    #a78bfa,
+    #f472b6,
+    #38bdf8
+  );
+  background-size: 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  from { background-position: 0%; }
+  to { background-position: 300%; }
+}
+
+.subtitle {
+  color: #cbd5e1;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+/* SECTION TITLE */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.week-pill {
+  padding: 9px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.07);
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+/* GRID */
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* GLASS CARDS */
+.day-card {
+  position: relative;
+  min-width: 0;
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.17);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  animation: fadeUp 0.8s ease both;
+}
+
+.day-card:nth-child(1) { animation-delay: .1s; }
+.day-card:nth-child(2) { animation-delay: .2s; }
+.day-card:nth-child(3) { animation-delay: .3s; }
+.day-card:nth-child(4) { animation-delay: .4s; }
+.day-card:nth-child(5) { animation-delay: .5s; }
+
+/* CARD HOVER */
+.day-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+  box-shadow:
+    0 15px 45px rgba(0,0,0,0.35),
+    0 0 25px var(--glow);
+}
+
+/* COLOR ACCENTS */
+.monday {
+  --accent: #38bdf8;
+  --glow: rgba(56,189,248,0.2);
+}
+
+.tuesday {
+  --accent: #c084fc;
+  --glow: rgba(192,132,252,0.25);
+}
+
+.wednesday {
+  --accent: #34d399;
+  --glow: rgba(52,211,153,0.2);
+}
+
+.thursday {
+  --accent: #fbbf24;
+  --glow: rgba(251,191,36,0.2);
+}
+
+.friday {
+  --accent: #fb7185;
+  --glow: rgba(251,113,133,0.2);
+}
+
+/* TOP ACCENT */
+.day-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 18px var(--accent);
+  border-radius: 5px;
+}
+
+/* CARD HEADER */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.card-header h3 {
+  font-size: 21px;
+  margin: 0;
+  color: var(--accent);
+}
+
+.day-number {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255,255,255,0.09);
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+/* IFRAME CONTENT */
+iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: none;
+  border-radius: 14px;
+  background: #111827;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  margin-top: 60px;
+  padding: 25px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ENTRY ANIMATION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLETS */
+@media (max-width: 950px) {
+  .schedule {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  main {
+    padding: 35px 16px;
+  }
+
+  header {
+    margin-bottom: 40px;
+  }
+
+  .schedule {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .day-card {
+    padding: 18px;
+  }
+
+  iframe {
+    height: 270px;
+  }
+
+  .section-heading h2 {
+    font-size: 21px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
+
 <body>
+
+<!-- FLOATING BACKGROUND -->
+<div class="orb orb1" aria-hidden="true"></div>
+<div class="orb orb2" aria-hidden="true"></div>
+<div class="orb orb3" aria-hidden="true"></div>
+
 <main>
-<h1>GH2 TT</h1>
-<p class="subtitle">WEEKLY SCHEDULE</p>
-<div class="schedule">
-<!-- Each contributor adds their own file. These slots are already connected. -->
-<iframe src="monday.html" title="Monday schedule"></iframe>
-<iframe src="tuesday.html" title="Tuesday schedule"></iframe>
-<iframe src="wednesday.html" title="Wednesday schedule"></iframe>
-<iframe src="thursday.html" title="Thursday schedule"></iframe>
-<iframe src="friday.html" title="Friday schedule"></iframe>
-</div>
+
+  <header>
+    <span class="top-badge">
+      ✦ TEAM GH2 • WEEKLY PLANNER
+    </span>
+
+    <h1>GH2 TT</h1>
+
+    <p class="subtitle">
+      Plan your week. Stay inspired. Achieve more.
+    </p>
+  </header>
+
+  <section aria-label="Weekly timetable">
+
+    <div class="section-heading">
+      <h2>✦ Your Weekly Schedule</h2>
+      <span class="week-pill">
+        Monday — Friday
+      </span>
+    </div>
+
+    <div class="schedule">
+
+      <!-- MONDAY -->
+      <article class="day-card monday">
+        <div class="card-header">
+          <h3>Monday</h3>
+          <span class="day-number">01</span>
+        </div>
+        <iframe
+          src="monday.html"
+          title="Monday schedule"
+          loading="lazy">
+        </iframe>
+      </article>
+
+      <!-- TUESDAY -->
+      <article class="day-card tuesday">
+        <div class="card-header">
+          <h3>Tuesday</h3>
+          <span class="day-number">02</span>
+        </div>
+        <iframe
+          src="tuesday.html"
+          title="Tuesday schedule"
+          loading="lazy">
+        </iframe>
+      </article>
+
+      <!-- WEDNESDAY -->
+      <article class="day-card wednesday">
+        <div class="card-header">
+          <h3>Wednesday</h3>
+          <span class="day-number">03</span>
+        </div>
+        <iframe
+          src="wednesday.html"
+          title="Wednesday schedule"
+          loading="lazy">
+        </iframe>
+      </article>
+
+      <!-- THURSDAY -->
+      <article class="day-card thursday">
+        <div class="card-header">
+          <h3>Thursday</h3>
+          <span class="day-number">04</span>
+        </div>
+        <iframe
+          src="thursday.html"
+          title="Thursday schedule"
+          loading="lazy">
+        </iframe>
+      </article>
+
+      <!-- FRIDAY -->
+      <article class="day-card friday">
+        <div class="card-header">
+          <h3>Friday</h3>
+          <span class="day-number">05</span>
+        </div>
+        <iframe
+          src="friday.html"
+          title="Friday schedule"
+          loading="lazy">
+        </iframe>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    ✦ GH2 TT | Designed & Built by Team GH2
+  </footer>
+
 </main>
+
 </body>
 </html>
