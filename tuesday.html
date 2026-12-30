@@ -10,13 +10,185 @@ body { margin: 0; font-family: Arial, sans-serif; background: #101827; color: #f
 .day-card { width: 100%; height: 180px; padding: 22px 12px; border: 1px solid #40516a; border-radius: 14px; background: #1e293b; text-align: center; }
 h2 { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #40516a; color: #93c5fd; font-size: 19px; }
 p { margin: 12px 0; font-size: 16px; }
+
+
+/* Captain America Animation - Vamsi */
+
+.captain-card {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 8px;
+    margin: 10px 0;
+    border: 2px solid #4682d4;
+    border-radius: 12px;
+    text-align: center;
+    background: linear-gradient(
+        135deg, #071426, #173c70, #101827
+    );
+    animation: captainGlow 2s infinite alternate;
+}
+
+/* Captain America Shield */
+
+.captain-shield {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #174c9a 0% 34%,
+        #d52b3e 35% 48%,
+        #ffffff 49% 63%,
+        #c51c31 64% 82%,
+        #8c1020 83% 100%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 5px 15px #0008,
+        inset 0 0 10px #ffffff66;
+
+    animation: shieldFloat 3s ease-in-out infinite;
+}
+
+/* White Star */
+
+.captain-star {
+    color: white;
+    font-size: 36px;
+    text-shadow: 0 0 10px white;
+}
+
+/* Vamsi Name */
+
+.captain-name {
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #ffffff;
+
+    text-shadow:
+        2px 2px 0 #c62828,
+        0 0 15px #448aff;
+
+    animation: nameGlow 2s infinite alternate;
+}
+
+/* Avengers Subtitle */
+
+.captain-subtitle {
+    margin-top: 8px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #cbd5e1;
+}
+
+/* Cinematic Light Reflection */
+
+.captain-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255,255,255,0.2) 50%,
+        transparent 70%
+    );
+
+    animation: captainShine 4s infinite;
+}
+
+/* Shield Rotation on Hover */
+
+.captain-card:hover .captain-shield {
+    animation: shieldSpin 0.8s ease-in-out;
+}
+
+/* Animation Keyframes */
+
+@keyframes shieldFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-6px) rotate(-10deg);
+    }
+}
+
+@keyframes shieldSpin {
+    from {
+        transform: rotate(0) scale(1);
+    }
+    to {
+        transform: rotate(720deg) scale(1);
+    }
+}
+
+@keyframes captainGlow {
+    from {
+        box-shadow: 0 0 5px #1565c0;
+    }
+    to {
+        box-shadow: 0 0 20px #448aff;
+    }
+}
+
+@keyframes nameGlow {
+    from {
+        text-shadow: 2px 2px #c62828,
+                     0 0 5px #448aff;
+    }
+    to {
+        text-shadow: 2px 2px #c62828,
+                     0 0 20px #448aff;
+    }
+}
+
+@keyframes captainShine {
+    0% {
+        transform: translateX(-120%);
+    }
+    60%, 100% {
+        transform: translateX(120%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .captain-card,
+    .captain-shield,
+    .captain-name,
+    .captain-card::after,
+    .captain-card:hover .captain-shield {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 <body>
 <section class="day-card" aria-label="Tuesday schedule">
   <h2>Tuesday</h2>
   <!-- Replace these two placeholders with your assigned names. -->
-  <p>Vamsi</p>
+  <div class="captain-card">
+    <div class="captain-shield">
+        <span class="captain-star">★</span>
+    </div>
+
+    <div class="captain-name">VAMSI</div>
+
+    <div class="captain-subtitle">
+        THE FIRST AVENGER
+    </div>
+</div>
   <p>Harish</p>
 </section>
 </body>
