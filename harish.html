@@ -1,0 +1,1411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harish | J.A.R.V.I.S. Portfolio</title>
+
+<style>
+:root {
+  --bg: #030b19;
+  --cyan: #22d3ee;
+  --light: #a5f3fc;
+  --muted: #9bb1c8;
+  --panel: rgba(8,28,49,.83);
+  --border: rgba(34,211,238,.3);
+  --green: #34d399;
+  --red: #fb7185;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #e9fbff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+a { color: var(--cyan); }
+
+/* BACKGROUND */
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(#22d3ee0a 1px, transparent 1px),
+    linear-gradient(90deg,#22d3ee0a 1px,transparent 1px),
+    radial-gradient(
+      ellipse at 50% 20%,
+      #07598555,
+      transparent 65%
+    );
+  background-size: 42px 42px,42px 42px,auto;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px 18px 60px;
+}
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 10px 35px #0005;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+/* BOOT INTRO */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #020816;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  text-align: center;
+  transition: opacity .5s, visibility .5s;
+}
+
+.boot.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot h2 {
+  color: var(--cyan);
+  letter-spacing: 3px;
+}
+
+.boot-track {
+  width: min(300px,80vw);
+  height: 6px;
+  border-radius: 20px;
+  background: #164e63;
+  overflow: hidden;
+}
+
+.boot-fill {
+  width: 0;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+  animation: load 2.5s linear forwards;
+}
+
+@keyframes load { to { width: 100%; } }
+
+/* TOP BAR */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(--cyan);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.back, .main-btn {
+  display: inline-block;
+  background: #0c3145;
+  color: var(--light);
+  padding: 11px 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.back:hover, .main-btn:hover {
+  background: #155e75;
+}
+
+/* HERO */
+
+.hero {
+  padding: 42px 10px 55px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+}
+
+.hero h1 {
+  font-size: clamp(40px,8vw,75px);
+  letter-spacing: 5px;
+  margin: 12px 0;
+  color: #e0faff;
+  text-shadow: 0 0 25px #06b6d4;
+}
+
+.subtitle {
+  color: var(--light);
+  letter-spacing: 2px;
+}
+
+.description {
+  max-width: 700px;
+  margin: 18px auto;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ARC REACTOR */
+
+.reactor-space {
+  display: grid;
+  place-items: center;
+  height: 260px;
+}
+
+.reactor {
+  position: relative;
+  width: 165px;
+  height: 165px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 8px solid #334155;
+  background: repeating-conic-gradient(
+    #a5f3fc 0deg 20deg,
+    #0891b2 20deg 27deg,
+    #041525 27deg 45deg
+  );
+  box-shadow:
+    0 0 25px #00e5ff,
+    0 0 65px #00e5ff55,
+    inset 0 0 25px #67e8f9;
+  animation: pulse 2.5s ease-in-out infinite;
+  transition: filter .3s, opacity .3s;
+}
+
+.reactor::before {
+  content: "";
+  position: absolute;
+  inset: -27px;
+  border: 4px dashed var(--cyan);
+  border-radius: 50%;
+  animation: rotate 11s linear infinite;
+}
+
+.reactor::after {
+  content: "";
+  position: absolute;
+  inset: 36px;
+  background: radial-gradient(
+    circle,#0891b2,#082f49
+  );
+  border: 4px solid #a5f3fc;
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--cyan);
+}
+
+.reactor-ring {
+  position: absolute;
+  inset: -15px;
+  border: 4px solid transparent;
+  border-top-color: #fff;
+  border-bottom-color: var(--cyan);
+  border-radius: 50%;
+  animation: reverseRotate 6s linear infinite;
+}
+
+.reactor-letter {
+  z-index: 2;
+  font-size: 55px;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 20px var(--cyan);
+}
+
+.reactor.off {
+  opacity: .3;
+  filter: grayscale(1);
+  animation-play-state: paused;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reverseRotate {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow:
+      0 0 40px #00e5ff,
+      0 0 85px #00e5ff99,
+      inset 0 0 35px #fff;
+  }
+}
+
+/* SECTIONS */
+
+section { margin-top: 36px; }
+
+.section-title {
+  color: var(--cyan);
+  letter-spacing: 2px;
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+.system-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+}
+
+.system {
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.system-icon {
+  font-size: 29px;
+}
+
+.system h3 {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.system-status {
+  display: block;
+  color: var(--green);
+  font-family: monospace;
+  margin: 12px 0;
+}
+
+.system-status.off { color: var(--red); }
+
+.system button {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #0b364d;
+  color: var(--light);
+  border-radius: 9px;
+  padding: 10px;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+.info {
+  padding: 24px;
+}
+
+.info h3 { color: var(--light); }
+
+.info p {
+  line-height: 1.75;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill {
+  background: #0b3449;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 8px 12px;
+  color: var(--light);
+  font-size: 12px;
+}
+
+.timeline-item {
+  border-left: 3px solid var(--cyan);
+  padding: 8px 15px;
+  margin: 13px 0;
+  background: #0b2940;
+  border-radius: 8px;
+}
+
+.timeline-item strong {
+  display: block;
+  font-size: 14px;
+}
+
+.timeline-item small { color: var(--muted); }
+
+/* CHATBOT */
+
+.chat {
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: #0c344b;
+  border-bottom: 1px solid var(--border);
+}
+
+.bot-avatar {
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 12px #22d3ee77;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #fff;
+  background: #075985;
+}
+
+.chat-header strong {
+  display: block;
+}
+
+.chat-header small {
+  color: var(--green);
+}
+
+.chat-messages {
+  height: 400px;
+  overflow-y: auto;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  max-width: 85%;
+  padding: 13px 16px;
+  border-radius: 17px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: #10354b;
+  border: 1px solid #155e75;
+  border-bottom-left-radius: 4px;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #145d89;
+  border: 1px solid #38bdf8;
+  border-bottom-right-radius: 4px;
+}
+
+.message.typing {
+  color: var(--cyan);
+  font-style: italic;
+}
+
+.quick-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.quick-questions button {
+  background: #0c344b;
+  color: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.quick-questions button:hover {
+  background: #155e75;
+}
+
+.chat-form {
+  display: flex;
+  gap: 9px;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  background: #061b2d;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 13px;
+  border-radius: 10px;
+}
+
+.chat-form button {
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(
+    120deg,#0891b2,#2563eb
+  );
+  color: white;
+  padding: 12px 20px;
+  font-weight: 700;
+}
+
+.chat-form button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.chat-footer {
+  padding: 0 18px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.clear-chat {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: var(--light);
+}
+
+footer {
+  text-align: center;
+  margin-top: 55px;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .system-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .portfolio { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { letter-spacing: 2px; }
+  .container { padding: 15px 12px 40px; }
+  .chat-messages { height: 340px; }
+  .message { max-width: 94%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<!-- BOOT SCREEN -->
+<div class="boot" id="bootScreen">
+  <div class="reactor-space">
+    <div class="reactor" aria-hidden="true">
+      <span class="reactor-letter">H</span>
+    </div>
+  </div>
+  <h2>J.A.R.V.I.S. INITIALIZING</h2>
+  <div class="boot-track">
+    <div class="boot-fill"></div>
+  </div>
+  <p id="bootMessage">Loading personal database...</p>
+  <button class="main-btn" id="skipBoot">Skip Intro</button>
+</div>
+
+<div class="container">
+
+  <nav class="topbar">
+    <div class="logo">◈ HARISH // J.A.R.V.I.S.</div>
+    <a href="tuesday.html" target="_top" class="back">
+      ← Back to Tuesday
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">
+      GH2 TT // PERSONAL COMMAND CENTER
+    </div>
+
+    <div class="reactor-space">
+      <div class="reactor" id="mainReactor"
+           role="img"
+           aria-label="Glowing arc reactor with H">
+        <div class="reactor-ring"></div>
+        <span class="reactor-letter">H</span>
+      </div>
+    </div>
+
+    <h1>HARISH CHAPPIDI</h1>
+    <p class="subtitle">SENIOR AI/ML ENGINEER</p>
+
+    <p class="description">
+      Generative AI • Agentic AI • Machine Learning •
+      Cloud Engineering • Enterprise AI Solutions
+    </p>
+
+    <a href="#jarvis" class="main-btn">
+      Chat with J.A.R.V.I.S. ↓
+    </a>
+  </header>
+
+  <!-- SUIT CONTROLS -->
+  <section>
+    <h2 class="section-title">◈ SUIT CONTROL SYSTEMS</h2>
+
+    <div class="system-grid">
+      <div class="system glass">
+        <div class="system-icon">⚡</div>
+        <h3>ARC REACTOR</h3>
+        <span class="system-status" id="powerStatus">ONLINE</span>
+        <button data-system="power">Deactivate</button>
+      </div>
+
+      <div class="system glass">
+        <div class="system-icon">🛡️</div>
+        <h3>DEFENSE</h3>
+        <span class="system-status" id="defenseStatus">ACTIVE</span>
+        <button data-system="defense">Deactivate</button>
+      </div>
+
+      <div class="system glass">
+        <div class="system-icon">🚀</div>
+        <h3>FLIGHT MODE</h3>
+        <span class="system-status off" id="flightStatus">
+          STANDBY
+        </span>
+        <button data-system="flight">Activate</button>
+      </div>
+
+      <div class="system glass">
+        <div class="system-icon">📡</div>
+        <h3>SCANNER</h3>
+        <span class="system-status off" id="scanStatus">
+          STANDBY
+        </span>
+        <button data-system="scan">Activate</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <h2 class="section-title">◈ PROFESSIONAL DATABASE</h2>
+
+    <div class="portfolio">
+
+      <article class="info glass">
+        <h3>01 // ABOUT ME</h3>
+        <p>
+          I'm Harish Chappidi, a Senior AI/ML Engineer
+          with 12+ years of experience in software
+          development, machine learning, data
+          engineering and Generative AI.
+        </p>
+        <p>
+          My experience spans healthcare, financial
+          services, retail and public-sector solutions.
+        </p>
+      </article>
+
+      <article class="info glass">
+        <h3>02 // TECHNICAL SKILLS</h3>
+        <div class="skills">
+          <span class="skill">Python</span>
+          <span class="skill">FastAPI</span>
+          <span class="skill">Generative AI</span>
+          <span class="skill">LangChain</span>
+          <span class="skill">LangGraph</span>
+          <span class="skill">RAG</span>
+          <span class="skill">Azure OpenAI</span>
+          <span class="skill">Pinecone</span>
+          <span class="skill">FAISS</span>
+          <span class="skill">PySpark</span>
+          <span class="skill">Databricks</span>
+          <span class="skill">AWS</span>
+          <span class="skill">GCP</span>
+          <span class="skill">Docker</span>
+          <span class="skill">Kubernetes</span>
+        </div>
+      </article>
+
+      <article class="info glass">
+        <h3>03 // PROFESSIONAL EXPERIENCE</h3>
+
+        <div class="timeline-item">
+          <strong>Quest Diagnostics</strong>
+          <small>Sr. AI Engineer | March 2024 – Present</small>
+        </div>
+
+        <div class="timeline-item">
+          <strong>PennyMac</strong>
+          <small>AI/ML Engineer | May 2022 – March 2024</small>
+        </div>
+
+        <div class="timeline-item">
+          <strong>State of California</strong>
+          <small>
+            Sr. Python Software Developer |
+            February 2019 – May 2022
+          </small>
+        </div>
+
+        <div class="timeline-item">
+          <strong>Walmart</strong>
+          <small>
+            Data Scientist | April 2017 – February 2019
+          </small>
+        </div>
+
+        <div class="timeline-item">
+          <strong>Apollo Health</strong>
+          <small>
+            Python Data Engineer | July 2014 – April 2017
+          </small>
+        </div>
+      </article>
+
+      <article class="info glass">
+        <h3>04 // EDUCATION & PROJECTS</h3>
+
+        <p>
+          <strong>Education:</strong>
+          Bachelor of Technology in Computer Science,
+          Lovely Professional University.
+        </p>
+
+        <p>
+          <strong>GH2 TT:</strong>
+          Collaborative weekly timetable website
+          using HTML, CSS, JavaScript and GitHub.
+        </p>
+
+        <p>
+          <strong>[Additional Project]</strong><br>
+          [Add your project information here.]
+        </p>
+
+        <a href="https://github.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="main-btn">
+          GitHub Profile ↗
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- JARVIS CHATBOT -->
+  <section id="jarvis">
+    <h2 class="section-title">◈ TALK TO J.A.R.V.I.S.</h2>
+
+    <div class="chat glass">
+
+      <div class="chat-header">
+        <div class="bot-avatar">J</div>
+        <div>
+          <strong>J.A.R.V.I.S. Assistant</strong>
+          <small>● STANDARD CHAT ONLINE</small>
+        </div>
+      </div>
+
+      <div class="chat-messages"
+           id="chatMessages"
+           role="log"
+           aria-label="Chat conversation"
+           aria-live="polite">
+      </div>
+
+      <div class="quick-questions" id="quickQuestions">
+        <button data-question="Tell me about Harish">
+          About Harish
+        </button>
+        <button data-question="What are his AI skills?">
+          AI Skills
+        </button>
+        <button data-question="Where has he worked?">
+          Experience
+        </button>
+        <button data-question="What is his education?">
+          Education
+        </button>
+        <button data-question="Activate the reactor">
+          Activate Reactor
+        </button>
+      </div>
+
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput"
+               type="text"
+               maxlength="500"
+               placeholder="Ask J.A.R.V.I.S. anything..."
+               aria-label="Your message"
+               autocomplete="off"
+               required>
+        <button type="submit" id="sendButton">
+          Send
+        </button>
+      </form>
+
+      <div class="chat-footer">
+        <span>
+          Free, local chatbot • No external AI API
+        </span>
+        <button class="clear-chat" id="clearChat"
+                type="button">
+          Clear Chat
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    ◈ HARISH // GH2 TT // J.A.R.V.I.S. COMMAND CENTER
+  </footer>
+
+</div>
+
+<script>
+/* =========================
+   BOOT ANIMATION
+========================= */
+
+const bootScreen = document.getElementById("bootScreen");
+const bootMessage = document.getElementById("bootMessage");
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+let bootTimer;
+
+function closeBoot() {
+  clearTimeout(bootTimer);
+  bootScreen.classList.add("hidden");
+}
+
+function startBoot() {
+  bootScreen.classList.remove("hidden");
+  bootMessage.textContent = "Loading personal database...";
+
+  if (reducedMotion.matches) {
+    closeBoot();
+    return;
+  }
+
+  bootTimer = setTimeout(closeBoot, 2800);
+}
+
+document.getElementById("skipBoot")
+  .addEventListener("click", closeBoot);
+
+startBoot();
+
+/* =========================
+   SUIT CONTROLS
+========================= */
+
+const systems = {
+  power: true,
+  defense: true,
+  flight: false,
+  scan: false
+};
+
+const systemNames = {
+  power: "Arc Reactor",
+  defense: "Defense",
+  flight: "Flight Mode",
+  scan: "Scanner"
+};
+
+const systemIds = {
+  power: "powerStatus",
+  defense: "defenseStatus",
+  flight: "flightStatus",
+  scan: "scanStatus"
+};
+
+function updateSystems() {
+  Object.keys(systems).forEach(name => {
+    const active = systems[name];
+    const status = document.getElementById(systemIds[name]);
+    const button = document.querySelector(
+      `[data-system="${name}"]`
+    );
+
+    status.textContent = active
+      ? (name === "power" ? "ONLINE" : "ACTIVE")
+      : "STANDBY";
+
+    status.classList.toggle("off", !active);
+
+    button.textContent = active
+      ? "Deactivate" : "Activate";
+
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  document.getElementById("mainReactor")
+    .classList.toggle("off", !systems.power);
+}
+
+function changeSystem(name, enabled) {
+  if (!Object.hasOwn(systems, name)) {
+    return "Unknown system.";
+  }
+
+  if (enabled && name !== "power" && !systems.power) {
+    return "The Arc Reactor is offline. Activate it first.";
+  }
+
+  systems[name] = enabled;
+
+  if (name === "power" && !enabled) {
+    systems.defense = false;
+    systems.flight = false;
+    systems.scan = false;
+  }
+
+  updateSystems();
+
+  return `${systemNames[name]} ${
+    enabled ? "activated" : "deactivated"
+  } successfully.`;
+}
+
+document.querySelectorAll("[data-system]")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const name = button.dataset.system;
+      const result = changeSystem(name, !systems[name]);
+      addMessage(result, "bot");
+    });
+  });
+
+updateSystems();
+
+/* =========================
+   CHAT KNOWLEDGE BASE
+
+   Edit these answers whenever
+   your resume changes.
+========================= */
+
+const knowledge = {
+  about:
+    "Harish Chappidi is a Senior AI/ML Engineer with " +
+    "12+ years of experience in software engineering, " +
+    "machine learning, data engineering and Generative AI. " +
+    "His work spans healthcare, retail, financial " +
+    "services and public-sector applications.",
+
+  ai:
+    "Harish has experience with Generative AI, LLMs, " +
+    "Azure OpenAI, LangChain, LangGraph, LlamaIndex, " +
+    "RAG, Agentic AI, tool calling, vector retrieval " +
+    "and enterprise AI application development.",
+
+  rag:
+    "Harish has developed RAG solutions using " +
+    "LangChain, LlamaIndex, Azure OpenAI, Pinecone " +
+    "and FAISS. His experience includes embeddings, " +
+    "document chunking, metadata filtering, hybrid " +
+    "search, reranking and grounded generation.",
+
+  agent:
+    "Harish has developed Agentic AI workflows using " +
+    "LangGraph and Semantic Kernel. His experience " +
+    "includes stateful orchestration, tool calling, " +
+    "conditional routing, retries and human-in-the-loop " +
+    "checkpoints.",
+
+  python:
+    "Harish has extensive Python experience, including " +
+    "FastAPI, Flask, Pandas, NumPy, PySpark, REST APIs, " +
+    "backend development, data processing and machine learning.",
+
+  cloud:
+    "Harish has worked with Microsoft Azure, AWS and " +
+    "Google Cloud Platform. His experience includes " +
+    "Azure OpenAI, Azure AI Search, AWS SageMaker, " +
+    "Amazon S3, BigQuery, Cloud Functions and Cloud Run.",
+
+  skills:
+    "Key technologies include Python, SQL, FastAPI, " +
+    "React, TypeScript, LangChain, LangGraph, RAG, " +
+    "Azure OpenAI, PySpark, Databricks, Snowflake, " +
+    "Scikit-learn, XGBoost, Docker, Kubernetes, AWS and GCP.",
+
+  experience:
+    "Harish's professional experience includes:\n\n" +
+    "• Quest Diagnostics — Sr. AI Engineer\n" +
+    "• PennyMac — AI/ML Engineer\n" +
+    "• State of California — Sr. Python Software Developer\n" +
+    "• Walmart — Data Scientist\n" +
+    "• Apollo Health — Python Data Engineer",
+
+  quest:
+    "At Quest Diagnostics, Harish has worked on " +
+    "Generative AI and Agentic AI solutions for healthcare, " +
+    "including RAG applications, FastAPI services, " +
+    "Azure OpenAI, LangGraph, Databricks and secure " +
+    "enterprise AI workflows.",
+
+  pennymac:
+    "At PennyMac, Harish developed machine-learning " +
+    "solutions for mortgage lending and servicing using " +
+    "Python, Scikit-learn, XGBoost, AWS and SageMaker.",
+
+  california:
+    "For the State of California, Harish developed " +
+    "Python backend applications, REST APIs, data " +
+    "processing and GCP-based solutions for public-sector workflows.",
+
+  walmart:
+    "At Walmart, Harish worked on retail analytics, " +
+    "demand forecasting, customer behavior and " +
+    "inventory-related machine-learning solutions.",
+
+  apollo:
+    "At Apollo Health, Harish developed Python and SQL " +
+    "data-processing solutions supporting healthcare " +
+    "operations, claims-related workflows and reporting.",
+
+  education:
+    "Harish earned a Bachelor of Technology in " +
+    "Computer Science from Lovely Professional University.",
+
+  projects:
+    "Harish's professional experience includes enterprise " +
+    "RAG applications, Agentic AI workflows, machine-learning " +
+    "pipelines, cloud-based APIs and data engineering systems. " +
+    "This portfolio also features the GH2 TT team project.",
+
+  github:
+    "You can find a GitHub profile link in the portfolio. " +
+    "The owner should replace the example URL with their " +
+    "actual GitHub profile before publishing.",
+
+  greeting:
+    "Hello! I'm J.A.R.V.I.S., Harish's virtual portfolio " +
+    "assistant. You can ask me about his experience, AI " +
+    "skills, projects, education or the suit controls.",
+
+  thanks:
+    "You're welcome! Is there anything else you'd like " +
+    "to know about Harish?",
+
+  identity:
+    "I'm J.A.R.V.I.S., a free, rule-based portfolio " +
+    "chatbot. I answer questions using an approved " +
+    "knowledge base, not a live generative AI model."
+};
+
+/* =========================
+   CONVERSATION ENGINE
+========================= */
+
+const chatMessages = document.getElementById("chatMessages");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const sendButton = document.getElementById("sendButton");
+
+let busy = false;
+let replyTimer = null;
+
+function addMessage(text, sender, extraClass = "") {
+  const message = document.createElement("div");
+
+  message.className =
+    `message ${sender} ${extraClass}`.trim();
+
+  // textContent prevents HTML injection.
+  message.textContent = text;
+
+  chatMessages.appendChild(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  return message;
+}
+
+function normalize(text) {
+  return text.toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function hasAny(text, phrases) {
+  return phrases.some(phrase => text.includes(phrase));
+}
+
+function getReply(question) {
+  const q = normalize(question);
+
+  // Simulated suit actions
+  const wantsOff = hasAny(q, [
+    "deactivate", "disable", "turn off",
+    "power down", "shutdown", "switch off"
+  ]);
+
+  const wantsOn = hasAny(q, [
+    "activate", "enable", "turn on",
+    "power up", "start", "switch on"
+  ]);
+
+  const suitRequest = hasAny(q, [
+    "reactor", "suit", "defense",
+    "flight", "scanner", "scan"
+  ]);
+
+  if (suitRequest && (wantsOn || wantsOff)) {
+    if (hasAny(q, ["all systems", "suit"])) {
+      if (wantsOff) {
+        Object.keys(systems).forEach(k => {
+          systems[k] = false;
+        });
+        updateSystems();
+        return "Suit systems are now in standby mode.";
+      }
+
+      Object.keys(systems).forEach(k => {
+        systems[k] = true;
+      });
+      updateSystems();
+      return "All simulated suit systems are now active.";
+    }
+
+    let system = null;
+
+    if (q.includes("reactor")) system = "power";
+    else if (q.includes("defense")) system = "defense";
+    else if (q.includes("flight")) system = "flight";
+    else if (hasAny(q, ["scanner", "scan"])) {
+      system = "scan";
+    }
+
+    if (system) {
+      return changeSystem(system, !wantsOff);
+    }
+  }
+
+  if (hasAny(q, ["hello", "hi ", "hey", "greetings"]) ||
+      q === "hi" || q === "hey") {
+    return knowledge.greeting;
+  }
+
+  if (hasAny(q, ["thank", "thanks"])) {
+    return knowledge.thanks;
+  }
+
+  if (hasAny(q, [
+    "who are you", "are you ai", "are you real",
+    "what is jarvis", "what can you do"
+  ])) {
+    return knowledge.identity;
+  }
+
+  // Company-specific questions take priority.
+  if (q.includes("quest")) return knowledge.quest;
+  if (q.includes("pennymac")) return knowledge.pennymac;
+  if (q.includes("california")) return knowledge.california;
+  if (q.includes("walmart")) return knowledge.walmart;
+  if (q.includes("apollo")) return knowledge.apollo;
+
+  if (hasAny(q, [
+    "langgraph", "agentic", "ai agent",
+    "orchestration", "semantic kernel"
+  ])) return knowledge.agent;
+
+  if (hasAny(q, [
+    "rag", "retrieval", "pinecone", "faiss",
+    "vector", "embedding"
+  ])) return knowledge.rag;
+
+  if (hasAny(q, [
+    "generative ai", "gen ai", "genai", "llm",
+    "artificial intelligence", "openai",
+    "machine learning", "ai experience"
+  ])) return knowledge.ai;
+
+  if (hasAny(q, [
+    "python", "fastapi", "flask", "pyspark"
+  ])) return knowledge.python;
+
+  if (hasAny(q, [
+    "cloud", "azure", "aws", "gcp",
+    "google cloud", "sagemaker"
+  ])) return knowledge.cloud;
+
+  if (hasAny(q, [
+    "education", "university", "degree",
+    "college", "studied", "qualification"
+  ])) return knowledge.education;
+
+  if (hasAny(q, [
+    "company", "companies", "worked",
+    "work experience", "employment",
+    "career", "previous job"
+  ])) return knowledge.experience;
+
+  if (hasAny(q, [
+    "project", "portfolio", "built", "developed"
+  ])) return knowledge.projects;
+
+  if (hasAny(q, ["github", "repository", "repo"])) {
+    return knowledge.github;
+  }
+
+  if (hasAny(q, [
+    "skill", "technology", "technologies",
+    "tech stack", "tools", "programming"
+  ])) return knowledge.skills;
+
+  if (hasAny(q, [
+    "about harish", "who is harish",
+    "tell me about", "introduce harish",
+    "background", "harish chappidi"
+  ])) return knowledge.about;
+
+  if (q.includes("status")) {
+    return Object.entries(systems)
+      .map(([key, value]) =>
+        `${systemNames[key]}: ${
+          value ? "ACTIVE" : "STANDBY"
+        }`
+      ).join("\n");
+  }
+
+  return "I don't have a reliable answer to that " +
+    "question in my knowledge base yet.\n\n" +
+    "You can ask about Harish's AI experience, Python, " +
+    "cloud technologies, work history, education, " +
+    "projects, or the suit controls.";
+}
+
+function sendMessage(text) {
+  const question = text.trim();
+
+  if (!question || busy) return;
+
+  busy = true;
+  sendButton.disabled = true;
+
+  addMessage(question, "user");
+
+  const typing = addMessage(
+    "J.A.R.V.I.S. is typing...", "bot", "typing"
+  );
+
+  const answer = getReply(question);
+
+  replyTimer = setTimeout(() => {
+    typing.remove();
+    addMessage(answer, "bot");
+    busy = false;
+    sendButton.disabled = false;
+    chatInput.focus();
+    replyTimer = null;
+  }, reducedMotion.matches ? 0 : 550);
+}
+
+chatForm.addEventListener("submit", event => {
+  event.preventDefault();
+  sendMessage(chatInput.value);
+  chatInput.value = "";
+});
+
+document.querySelectorAll("[data-question]")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      sendMessage(button.dataset.question);
+    });
+  });
+
+document.getElementById("clearChat")
+  .addEventListener("click", () => {
+    clearTimeout(replyTimer);
+    replyTimer = null;
+    busy = false;
+    sendButton.disabled = false;
+
+    chatMessages.replaceChildren();
+
+    addMessage(
+      "Hello! I'm J.A.R.V.I.S., Harish's portfolio " +
+      "assistant. What would you like to know?",
+      "bot"
+    );
+  });
+
+// Initial greeting
+addMessage(
+  "Welcome! I'm J.A.R.V.I.S.\n\n" +
+  "Ask me about Harish's experience, technical skills, " +
+  "education or projects. You can also ask me to " +
+  "activate the Arc Reactor!",
+  "bot"
+);
+
+/* =========================
+   BACKGROUND PARTICLES
+========================= */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let frameId = null;
+
+function resizeCanvas() {
+  if (!ctx) return;
+
+  const scale = Math.min(
+    window.devicePixelRatio || 1, 2
+  );
+
+  canvas.width = Math.round(innerWidth * scale);
+  canvas.height = Math.round(innerHeight * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+  particles = Array.from({ length: 55 }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    radius: .5 + Math.random() * 1.8,
+    speed: .2 + Math.random() * .6,
+    alpha: .2 + Math.random() * .6
+  }));
+}
+
+function animateParticles() {
+  if (!ctx || document.hidden || reducedMotion.matches) {
+    frameId = null;
+    return;
+  }
+
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+
+    if (p.y < -5) {
+      p.y = innerHeight + 5;
+      p.x = Math.random() * innerWidth;
+    }
+
+    ctx.fillStyle = `rgba(34,211,238,${p.alpha})`;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  frameId = requestAnimationFrame(animateParticles);
+}
+
+function syncParticles() {
+  if (frameId !== null) {
+    cancelAnimationFrame(frameId);
+    frameId = null;
+  }
+
+  if (ctx) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+  }
+
+  if (!document.hidden && !reducedMotion.matches) {
+    frameId = requestAnimationFrame(animateParticles);
+  }
+}
+
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  syncParticles();
+});
+
+document.addEventListener(
+  "visibilitychange", syncParticles
+);
+
+reducedMotion.addEventListener(
+  "change", syncParticles
+);
+
+resizeCanvas();
+syncParticles();
+</script>
+
+</body>
+</html>
